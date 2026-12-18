@@ -1,7 +1,16 @@
 # KrishiHaat Client — UI Design System (Proposed)
 
-> **Status:** For review. No CSS or component files were changed in this phase.
-> Stack: Tailwind CSS 4, shadcn/ui, Motion, Lucide React, Sonner, Geist fonts (already configured in the root layout).
+> **Status:** Implemented component library; page composition remains for later phases.
+> Stack: Tailwind CSS 4, shadcn/ui, Motion, Lucide React, Sonner, Geist fonts.
+
+## Implemented inventory
+
+- **Theme:** `src/app/globals.css` — forest-green primary, warm-cream background, harvest-amber accent, light/dark tokens, `card-shadow` utility.
+- **shadcn primitives:** `components/ui/{button,input,badge,card,dialog,sheet,dropdown-menu,avatar,select,separator,table,skeleton,sonner}.tsx`.
+- **Layout:** `components/layout/{logo,navbar,site-header,site-footer,responsive-sidebar}.tsx`.
+- **Shared:** `components/shared/{container,section-heading,breadcrumbs,status-badge,pagination,search-input,filter-controls,data-table,confirm-dialog,avatar-dropdown,empty-state,loading,error-state,error-message,payment-result}.tsx`.
+- **Domain cards:** `components/batches/{batch-card,crop-card}.tsx` — equal-height cards, consistent `aspect-[4/3]` images, Motion hover.
+- **Utilities:** `lib/format.ts` (BDT/date formatting).
 
 ## 1. Product personality
 

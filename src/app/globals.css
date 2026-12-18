@@ -1,53 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #fdfbf6;
+  --foreground: #14231c;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #14231c;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #166534;
+  --popover-foreground: #14231c;
+  --primary: #14532d;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #d97706;
-  --accent-foreground: #ffffff;
-  --destructive: #b91c1c;
+  --secondary: #eaf1e6;
+  --secondary-foreground: #14231c;
+  --muted: #f2efe6;
+  --muted-foreground: #5c6b60;
+  --accent: #e07a1f;
+  --accent-foreground: #1c1917;
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --success: #15803d;
-  --warning: #b45309;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #166534;
-  --radius: 0.625rem;
+  --success: #157347;
+  --warning: #a75c00;
+  --border: #e4dfd2;
+  --input: #e4dfd2;
+  --ring: #14532d;
+  --radius: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(20, 35, 28, 0.05), 0 12px 28px rgba(20, 35, 28, 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0f0d;
-    --foreground: #f8fafc;
-    --card: #0f172a;
-    --card-foreground: #f8fafc;
-    --popover: #0f172a;
-    --popover-foreground: #f8fafc;
-    --primary: #4ade80;
-    --primary-foreground: #052e16;
-    --secondary: #1e293b;
-    --secondary-foreground: #f8fafc;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --accent: #fbbf24;
+    --background: #0b1510;
+    --foreground: #f2f7f2;
+    --card: #111e17;
+    --card-foreground: #f2f7f2;
+    --popover: #111e17;
+    --popover-foreground: #f2f7f2;
+    --primary: #74c69d;
+    --primary-foreground: #062718;
+    --secondary: #1b2c22;
+    --secondary-foreground: #f2f7f2;
+    --muted: #1b2c22;
+    --muted-foreground: #a7b8ad;
+    --accent: #f4a259;
     --accent-foreground: #1c1917;
     --destructive: #f87171;
     --destructive-foreground: #450a0a;
-    --success: #4ade80;
-    --warning: #fbbf24;
-    --border: #1e293b;
-    --input: #1e293b;
-    --ring: #4ade80;
+    --success: #74c69d;
+    --warning: #f4a259;
+    --border: #243529;
+    --input: #243529;
+    --ring: #74c69d;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.25);
   }
 }
 
@@ -90,10 +92,15 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+}
+
+@utility card-shadow {
+  box-shadow: var(--shadow-card);
 }
