@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/auth/permission-guard";
 import { AddBatchForm } from "@/components/operator/add-batch-form";
+import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 
 export const metadata = { title: "Add batch" };
@@ -9,14 +10,15 @@ export const metadata = { title: "Add batch" };
 export default function AddBatchPage() {
   return (
     <section className="mx-auto max-w-3xl space-y-6">
-      <div className="space-y-2">
+      <div className="space-y-4">
         <Button asChild variant="ghost" size="sm" className="-ml-3">
           <Link href="/dashboard/operator">← Back to grower dashboard</Link>
         </Button>
-        <h1 className="text-3xl font-semibold tracking-tight">Add a batch</h1>
-        <p className="text-sm text-muted-foreground">
-          Publish a harvest for buyers to pre-order. Only verified grower groups can create batches.
-        </p>
+        <PageHeader
+          eyebrow="Harvests"
+          title="Add a batch"
+          description="Publish a harvest for buyers to pre-order. Only verified grower groups can create batches."
+        />
       </div>
 
       <PermissionGuard allow="batchManager">

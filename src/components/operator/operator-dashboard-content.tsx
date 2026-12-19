@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { VerificationPendingBanner } from "@/components/operator/verification-banner";
 import { EmptyState } from "@/components/shared/empty-state";
+import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuthorization } from "@/hooks/use-authorization";
@@ -14,12 +15,11 @@ export function OperatorDashboardContent() {
 
   return (
     <section className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-semibold tracking-tight">Grower dashboard</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage your batches and orders. Verified grower groups can publish new harvests.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Grower workspace"
+        title="Grower dashboard"
+        description="Manage your batches and orders. Verified grower groups can publish new harvests."
+      />
 
       {isVerifiedOperator ? (
         <Card className="border-success/30 bg-success/5">
