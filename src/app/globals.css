@@ -24,6 +24,8 @@
   --ring: #14532d;
   --radius: 0.75rem;
   --shadow-card: 0 1px 2px rgba(20, 35, 28, 0.05), 0 12px 28px rgba(20, 35, 28, 0.06);
+  --forest-deep: #0b3b23;
+  --fresh: #8fce9a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,6 +52,8 @@
     --input: #243529;
     --ring: #74c69d;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.25);
+    --forest-deep: #062718;
+    --fresh: #a7d8a2;
   }
 }
 
@@ -75,6 +79,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-forest-deep: var(--forest-deep);
+  --color-fresh: var(--fresh);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

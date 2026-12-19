@@ -7,7 +7,7 @@
 
 ```
 NEXT_PUBLIC_API_URL = http://localhost:5000/api
-NEXT_PUBLIC_BETTER_AUTH_URL = http://localhost:3000
+NEXT_PUBLIC_AUTH_URL = http://localhost:5000   # Better Auth is hosted on the Express server
 ```
 
 All requests are JSON. Protected requests send `Authorization: Bearer <JWT>` obtained from Better Auth's JWT plugin. The browser never calls Gemini or SSLCommerz validation APIs directly.

@@ -18,13 +18,13 @@ Open `http://localhost:3000`.
 
 ### Environment variables
 
-| Variable                      | Scope  | Purpose                                                  |
-| ----------------------------- | ------ | -------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL`         | public | Express API base URL, e.g. `http://localhost:5000/api`   |
-| `NEXT_PUBLIC_BETTER_AUTH_URL` | public | Better Auth base URL (`http://localhost:3000`)           |
-| `BETTER_AUTH_URL`             | server | Better Auth baseURL / JWT issuer + audience              |
-| `BETTER_AUTH_SECRET`          | server | Session/encryption secret — never exposed to the browser |
-| `DB_URL`, `DB_NAME`           | server | MongoDB used by the Better Auth adapter                  |
+| Variable                   | Scope  | Purpose                                                |
+| -------------------------- | ------ | ------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`      | public | Express API base URL, e.g. `http://localhost:5000/api` |
+| `NEXT_PUBLIC_AUTH_URL`     | public | Express server hosting Better Auth, e.g. `http://localhost:5000` |
+| `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | public | Set `true` only when Google OAuth is configured on the server; shows the real Google button |
+
+Server-only auth secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`) live in `krishihaat-server/.env`. This app hosts no auth endpoints.
 
 ## Scripts
 

@@ -2,10 +2,18 @@ import { CircleAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-export function ErrorMessage({ message, className }: { message?: string; className?: string }) {
+export function ErrorMessage({
+  message,
+  className,
+  id,
+}: {
+  message?: string;
+  className?: string;
+  id?: string;
+}) {
   if (!message) return null;
   return (
-    <p className={cn("flex items-center gap-1.5 text-sm text-destructive", className)} role="alert">
+    <p id={id} className={cn("flex items-center gap-1.5 text-sm text-destructive", className)} role="alert">
       <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
       {message}
     </p>

@@ -1,6 +1,9 @@
 export const APP_NAME = "KrishiHaat";
 export const APP_TAGLINE = "Pre-order Bangladesh's harvest, before it is picked.";
 
+export const VERIFICATION_MESSAGE =
+  "Your account is waiting for admin verification. You can create batches after you are verified.";
+
 export const CROP_CATEGORIES = [
   "Fruit",
   "Vegetable",

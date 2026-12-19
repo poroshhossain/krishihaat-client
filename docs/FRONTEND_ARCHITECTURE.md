@@ -137,31 +137,35 @@ Role matrix (UI only):
 - `lib/api/token.ts`: client-only; caches the JWT in a module variable with a conservative TTL (shorter than the plugin's 15-minute expiry), uses a single in-flight promise to avoid duplicate `authClient.token()` calls, and never writes to `localStorage`.
 - No TanStack Query/SWR in the specified stack. If shared browser caching becomes necessary, propose adding one explicitly; until then use server-provided promises + React `use()` and `router.refresh()` after mutations.
 
-## 7. Better Auth integration (corrected to installed packages)
+## 7. Better Auth integration (current implementation)
 
-Server (`src/lib/auth.ts`, server-only):
+The **single** Better Auth instance lives in `krishihaat-server/src/lib/auth.ts`,
+mounted by Express at `/api/auth/*`. This client hosts no auth route.
 
-- `betterAuth({ baseURL: process.env.BETTER_AUTH_URL, secret: process.env.BETTER_AUTH_SECRET, emailAndPassword: { enabled: true }, database: mongodbAdapter(db, { client }), user: { additionalFields: ... }, plugins: [jwt({...})] })`
-- Adapter import must be `@better-auth/mongo-adapter` (the installed package), not `better-auth/adapters/mongodb` as written in the server's older guidance doc.
-- `additionalFields`: `role`, `phone`, `district`, `address`, `farmName`, `isVerified`; `role`/`isVerified` set `input: false` so signup cannot escalate.
-- `jwt()` plugin: `definePayload: ({ user }) => ({ id: user.id, email: user.email })`; issuer/audience default to `BETTER_AUTH_URL`; expiry 15m. Run `npx auth generate` after schema changes.
+- Server config: `betterAuth({ baseURL: AUTH_BASE_URL, secret: BETTER_AUTH_SECRET, emailAndPassword, socialProviders.google, mongodbAdapter, additionalFields, databaseHooks, jwt() })`.
+- Role security lives on the server: `databaseHooks.user.create.before` maps any
+  non-public role to `user` and forces `isVerified: false`; `update.before`
+  strips `role`/`isVerified` from profile updates.
+- `jwt()` plugin signs 15m EdDSA tokens with `email` in the payload; JWKS is at
+  `{AUTH_BASE_URL}/api/auth/jwks`.
+- `databaseHooks` already enforce the schema, so `npx auth generate` is not needed here.
 
 Client (`src/lib/auth-client.ts`):
 
-- `createAuthClient` from `better-auth/react`; `jwtClient()` from `better-auth/client/plugins`; `baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL`.
-- `authClient.token()` returns the JWT for the Express API. Verify the exact method name against installed v1.7.30 during Phase 1 (docs confirm `token()`; client plugin source primarily exposes `jwks()`, so this must be validated, not assumed).
+- `createAuthClient` from `better-auth/react`; `jwtClient()` from `better-auth/client/plugins`;
+  `baseURL: env.authUrl`; `fetchOptions: { credentials: "include" }`.
+- `inferAdditionalFields({...} as const)` mirrors the server schema without importing server code.
+- `authClient.token()` is resolved by Better Auth's dynamic path proxy to `GET /api/auth/token`.
 
 ## 8. Environment variables
 
-| Variable                      | Scope            | Purpose                                          |
-| ----------------------------- | ---------------- | ------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`         | browser + server | Express base URL (`http://localhost:5000/api`)   |
-| `NEXT_PUBLIC_BETTER_AUTH_URL` | browser          | Better Auth base URL (`http://localhost:3000`)   |
-| `BETTER_AUTH_URL`             | server           | Better Auth baseURL / JWT issuer + audience      |
-| `BETTER_AUTH_SECRET`          | server only      | Session/encryption secret; never sent to backend |
-| `DB_URL`, `DB_NAME`           | server only      | MongoDB for Better Auth adapter                  |
+| Variable               | Scope            | Purpose                                              |
+| ---------------------- | ---------------- | ---------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | browser + server | Express base URL (`http://localhost:5000/api`)       |
+| `NEXT_PUBLIC_AUTH_URL` | browser          | Express server hosting Better Auth (`http://localhost:5000`) |
 
-`AUTH_JWKS_URL` on the server must resolve to `{BETTER_AUTH_URL}/api/auth/jwks`.
+All secrets stay in `krishihaat-server/.env`. The server's `AUTH_JWKS_URL`
+resolves to `{AUTH_BASE_URL}/api/auth/jwks` on the Express server.
 
 ## 9. Quality attributes
 
