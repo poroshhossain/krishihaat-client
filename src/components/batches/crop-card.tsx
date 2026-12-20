@@ -2,15 +2,19 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { CalendarDays, Sprout } from "lucide-react";
+import { CalendarDays } from "lucide-react";
+import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PHOTO } from "@/constants/app";
 import type { Crop } from "@/types/api";
 import { cn } from "@/lib/utils";
 
 export function CropCard({ crop, className }: { crop: Crop; className?: string }) {
   const reduceMotion = useReducedMotion();
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageSrc = crop.image && !imageFailed ? crop.image : PHOTO.about;
 
   return (
     <motion.div
@@ -20,19 +24,14 @@ export function CropCard({ crop, className }: { crop: Crop; className?: string }
     >
       <Card className="flex h-full flex-col overflow-hidden">
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
-          {crop.image ? (
-            <Image
-              src={crop.image}
-              alt={crop.name}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-primary/70">
-              <Sprout className="size-10" aria-hidden="true" />
-            </div>
-          )}
+          <Image
+            src={imageSrc}
+            alt={crop.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onError={() => setImageFailed(true)}
+            className="object-cover transition-transform duration-300 hover:scale-105"
+          />
         </div>
         <CardHeader className="gap-2 pb-3">
           <Badge variant="harvest" className="w-fit">

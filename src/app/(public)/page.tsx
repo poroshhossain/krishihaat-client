@@ -1,26 +1,53 @@
-import Link from "next/link";
+import { CropsInSeason } from "@/components/marketing/crops-in-season";
+import { Hero } from "@/components/marketing/hero";
+import { HowItWorks } from "@/components/marketing/how-it-works";
+import { OpenHarvests } from "@/components/marketing/open-harvests";
+import {
+  FinalCta,
+  Freshness,
+  Testimonials,
+  TrustedFarmers,
+  WhyChoose,
+} from "@/components/marketing/value-sections";
+import { Container } from "@/components/shared/container";
+import { RetryError } from "@/components/shared/retry-error";
+import { getActiveCrops, getOpenBatches } from "@/services/batches";
+import type { Batch, Crop } from "@/types/api";
 
-import { Button } from "@/components/ui/button";
-import { APP_NAME, APP_TAGLINE } from "@/constants/app";
 
-export default function HomePage() {
+export default async function HomePage() {
+  let batches: Batch[] = [];
+  let crops: Crop[] = [];
+  let failed = false;
+
+  try {
+    const [batchPage, cropList] = await Promise.all([
+      getOpenBatches({ limit: 6, sort: "latest", inStock: true }),
+      getActiveCrops(),
+    ]);
+    batches = batchPage.batches;
+    crops = cropList;
+  } catch {
+    failed = true;
+  }
+
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="max-w-2xl space-y-6">
-        <p className="text-sm font-medium uppercase tracking-wide text-primary">
-          Farm-to-table, before the harvest
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{APP_NAME}</h1>
-        <p className="text-lg text-muted-foreground">{APP_TAGLINE}</p>
-        <div className="flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <Link href="/batches">Browse open harvests</Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href="/crops">Explore crops</Link>
-          </Button>
-        </div>
-      </div>
-    </section>
+    <>
+      <Hero />
+      {failed ? (
+        <Container className="py-12">
+          <RetryError />
+        </Container>
+      ) : (
+        <OpenHarvests batches={batches} />
+      )}
+      <HowItWorks />
+      {failed ? null : <CropsInSeason crops={crops} />}
+      <WhyChoose />
+      <TrustedFarmers />
+      <Freshness />
+      <Testimonials />
+      <FinalCta />
+    </>
   );
 }
