@@ -95,7 +95,7 @@ export function OperatorBatchesTable() {
         <div className="flex flex-wrap gap-1.5">
           {batch.status === "open" ? (
             <>
-              <Button asChild variant="outline" size="sm"><Link href={`/dashboard/operator/batches/${batch._id}/edit`}>Edit</Link></Button>
+              <Button asChild variant="outline" size="sm"><Link href={`/dashboard/operator/my-batches/${batch._id}/edit`}>Edit</Link></Button>
               <Button size="sm" disabled={busy} onClick={() => void changeStatus(batch, "dispatched")}>Dispatch</Button>
             </>
           ) : null}
@@ -105,7 +105,7 @@ export function OperatorBatchesTable() {
           {batch.status === "open" ? (
             <Button variant="outline" size="sm" disabled={busy} onClick={() => void changeStatus(batch, "cancelled")}>Cancel</Button>
           ) : null}
-          <Button asChild variant="ghost" size="sm"><Link href={`/dashboard/operator/batches/${batch._id}/orders`}>Orders</Link></Button>
+          <Button asChild variant="ghost" size="sm"><Link href={`/dashboard/operator/my-batches/${batch._id}`}>Orders</Link></Button>
           <Button variant="ghost" size="sm" disabled={busy} onClick={() => setDeleting(batch)}>Delete</Button>
         </div>
       ),
@@ -119,7 +119,7 @@ export function OperatorBatchesTable() {
         title="No batches yet"
         description="Publish your first harvest to start taking pre-orders."
       >
-        <Button asChild><Link href="/dashboard/operator/batches/add">Add batch</Link></Button>
+        <Button asChild><Link href="/dashboard/operator/add-batch">Add batch</Link></Button>
       </EmptyState>
     );
   }

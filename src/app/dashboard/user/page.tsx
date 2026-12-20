@@ -1,13 +1,7 @@
-import { DashboardPlaceholder } from "@/components/dashboard/dashboard-placeholder";
+import { BuyerDashboardContent } from "@/components/dashboard/buyer-dashboard-content";
 
 export const metadata = { title: "Buyer dashboard" };
 
 export default function UserDashboardPage() {
-  return (
-    <DashboardPlaceholder
-      eyebrow="Buyer workspace"
-      title="Overview"
-      description="Your orders, payments and harvest activity in one place."
-    />
-  );
+  return <BuyerDashboardContent />;
 }

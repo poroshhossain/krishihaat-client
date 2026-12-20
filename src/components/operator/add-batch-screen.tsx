@@ -1,17 +1,16 @@
 import Link from "next/link";
 
+import { PermissionGuard } from "@/components/auth/permission-guard";
 import { AddBatchForm } from "@/components/operator/add-batch-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 
-export const metadata = { title: "Add batch" };
-
-export default function AddBatchPage() {
+export function AddBatchScreen() {
   return (
     <section className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-4">
         <Button asChild variant="ghost" size="sm" className="-ml-3">
-          <Link href="/dashboard/operator/batches">← Back to my batches</Link>
+          <Link href="/dashboard/operator/my-batches">← Back to my batches</Link>
         </Button>
         <PageHeader
           eyebrow="Harvests"
@@ -20,9 +19,11 @@ export default function AddBatchPage() {
         />
       </div>
 
-      <div className="rounded-2xl border bg-card p-6 card-shadow sm:p-8">
-        <AddBatchForm />
-      </div>
+      <PermissionGuard allow="verifiedOperator">
+        <div className="rounded-2xl border bg-card p-6 card-shadow sm:p-8">
+          <AddBatchForm />
+        </div>
+      </PermissionGuard>
     </section>
   );
 }

@@ -1,13 +1,17 @@
-import { DashboardPlaceholder } from "@/components/dashboard/dashboard-placeholder";
+import { UserPaymentList } from "@/components/dashboard/user-payment-list";
+import { PageHeader } from "@/components/shared/page-header";
 
-export const metadata = { title: "Payments" };
+export const metadata = { title: "Payment history" };
 
 export default function PaymentsPage() {
   return (
-    <DashboardPlaceholder
-      eyebrow="Buyer workspace"
-      title="Payments"
-      description="Review your SSLCommerz payment history."
-    />
+    <section className="space-y-6">
+      <PageHeader
+        eyebrow="Buyer workspace"
+        title="Payments"
+        description="Your secure SSLCommerz payment history."
+      />
+      <UserPaymentList />
+    </section>
   );
 }

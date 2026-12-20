@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { VERIFICATION_MESSAGE } from "@/constants/app";
 
 /** Shown only to operators whose account is still awaiting admin verification. */
-export function VerificationPendingBanner() {
+export function VerificationPendingBanner({ addBatchHref }: { addBatchHref?: string }) {
   return (
     <section
       className="relative overflow-hidden rounded-2xl border border-warning/30 bg-warning/10 p-5 sm:p-6"
@@ -31,12 +31,21 @@ export function VerificationPendingBanner() {
             </p>
           </div>
         </div>
-        <Button asChild variant="outline" size="sm" className="shrink-0 self-start">
-          <Link href="/dashboard">
-            Explore dashboard
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </Button>
+        <div className="flex shrink-0 flex-col gap-2 self-start">
+          {addBatchHref ? (
+            <Button asChild variant="outline" size="sm" disabled>
+              <span aria-disabled="true">
+                Add batch unavailable
+              </span>
+            </Button>
+          ) : null}
+          <Button asChild variant="outline" size="sm">
+            <Link href="/">
+              Explore website
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

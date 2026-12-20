@@ -12,9 +12,13 @@ export default async function EditBatchPage({ params }: { params: Promise<{ id: 
     <section className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-4">
         <Button asChild variant="ghost" size="sm" className="-ml-3">
-          <Link href="/dashboard/operator/batches">← Back to my batches</Link>
+          <Link href="/dashboard/operator/my-batches">← Back to my batches</Link>
         </Button>
-        <PageHeader eyebrow="Harvests" title="Edit batch" description="Update an open harvest. Quantity cannot drop below sold or reserved stock." />
+        <PageHeader
+          eyebrow="Harvests"
+          title="Edit batch"
+          description="Update an open harvest. Quantity cannot drop below sold or reserved stock."
+        />
       </div>
       <div className="rounded-2xl border bg-card p-6 card-shadow sm:p-8">
         <EditBatchForm id={id} />

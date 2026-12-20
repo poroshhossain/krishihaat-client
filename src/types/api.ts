@@ -62,6 +62,10 @@ export type Order = {
   _id: string;
   batchId: string;
   batchTitle: string;
+  cropName: string;
+  image?: string;
+  farmName: string;
+  harvestDate: string;
   quantityKg: number;
   pricePerKg: number;
   deliveryCharge: number;
