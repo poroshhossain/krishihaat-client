@@ -45,7 +45,7 @@ export default async function PreOrderPage({ params }: { params: Promise<{ id: s
         <PageHeader
           eyebrow="Pre-order"
           title={batch.title}
-          description="Confirm your delivery details and quantity. Payment is handled securely by SSLCommerz."
+          description="Confirm your delivery details and quantity. Payment is handled securely by Stripe Checkout."
         />
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">

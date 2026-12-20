@@ -39,7 +39,7 @@ export function AdminDashboardContent() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <ChartCard title="Revenue by month" description="Valid SSLCommerz payments over the last six months">
+            <ChartCard title="Revenue by month" description="Valid Stripe payments over the last six months">
               <BarChart
                 data={data.chart.map((row) => ({ label: row.label.slice(5), value: row.revenue }))}
                 label="Revenue by month"

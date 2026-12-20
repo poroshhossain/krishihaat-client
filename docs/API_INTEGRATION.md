@@ -10,7 +10,7 @@ NEXT_PUBLIC_API_URL = http://localhost:5000/api
 NEXT_PUBLIC_AUTH_URL = http://localhost:5000   # Better Auth is hosted on the Express server
 ```
 
-All requests are JSON. Protected requests send `Authorization: Bearer <JWT>` obtained from Better Auth's JWT plugin. The browser never calls Gemini or SSLCommerz validation APIs directly.
+All requests are JSON. Protected requests send `Authorization: Bearer <JWT>` obtained from Better Auth's JWT plugin. The browser never calls Gemini or Stripe APIs directly.
 
 ## 2. Typed service layers
 
@@ -64,7 +64,7 @@ It throws `ApiError`; UI components map `code` to user-facing copy and `details`
 | POST      | `/orders`               | `{ batchId, quantityKg, buyerPhone?, deliveryAddress?, deliveryDistrict? }` | `Order` (201) with server-computed `totalAmount`, `tranId`, `pending`/`unpaid` |
 | GET       | `/orders/my`            | `page`, `limit`                                                             | `{ orders, total, page, totalPages }`                                          |
 | GET       | `/orders/:id`           | —                                                                           | `Order` (own only)                                                             |
-| POST      | `/payments/initiate`    | `{ orderId }`                                                               | `{ gatewayPageUrl, sessionKey, tranId, amount }`                               |
+| POST      | `/payments/checkout-session`    | `{ orderId }`                                                               | `{ checkoutUrl, sessionId, orderId, tranId, amount, currency }`                               |
 | GET       | `/payments/my`          | `page`, `limit`                                                             | `{ payments, total, page, totalPages }`                                        |
 | GET       | `/payments/:id`         | —                                                                           | `Payment` (own only)                                                           |
 | POST      | `/ai/harvest-assistant` | `{ message }` (3–500 chars)                                                 | `{ answer, intent, batches[], meta }`                                          |

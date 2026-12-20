@@ -69,7 +69,7 @@ export default function AboutPage() {
             {[
               ["Choose a harvest", "Browse open batches from verified growers."],
               ["Reserve in kg", "Pick the quantity you need before harvest."],
-              ["Pay securely", "SSLCommerz handles the payment."],
+              ["Pay securely", "Stripe Checkout handles the payment."],
               ["Receive after harvest", "Orders move once the crop is ready."],
             ].map(([title, text], index) => (
               <Card key={title}>

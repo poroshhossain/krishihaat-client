@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 const steps = [
   { icon: Sprout, title: "Choose a Harvest", text: "Browse open batches published by verified grower groups." },
   { icon: BadgeCheck, title: "Pre-order in kg", text: "Reserve the quantity you need before the crop is picked." },
-  { icon: CreditCard, title: "Pay Securely", text: "Complete payment through SSLCommerz with server-checked totals." },
+  { icon: CreditCard, title: "Pay Securely", text: "Complete payment through Stripe Checkout with server-checked totals." },
   { icon: Truck, title: "Get It Delivered After Harvest", text: "Your order is dispatched once the harvest is ready." },
 ];
 

@@ -81,11 +81,30 @@ export type Order = {
   createdAt: string;
 };
 
-export type PaymentInitiation = {
-  gatewayPageUrl: string;
-  sessionKey: string;
+export type CheckoutSession = {
+  checkoutUrl: string;
+  sessionId: string;
+  orderId: string;
   tranId: string;
   amount: number;
+  currency: string;
+};
+
+export type PaymentVerification = {
+  orderId: string;
+  batchId: string;
+  status: string;
+  paymentStatus: string;
+  quantityKg: number;
+  totalAmount: number;
+  currency: string;
+  batchTitle: string;
+  cropName: string;
+  tranId: string;
+  checkoutSessionId?: string;
+  paymentIntentId?: string;
+  paidAt?: string | null;
+  failureReason?: string | null;
 };
 
 export type BatchPage = {

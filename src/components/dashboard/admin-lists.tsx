@@ -106,7 +106,7 @@ type PaymentRow = {
   operatorEmail: string;
   cropName: string;
   amount: number;
-  cardType?: string;
+  provider?: string;
   status: string;
   createdAt: string;
 };
@@ -167,7 +167,7 @@ export function AdminTransactionsPanel() {
                     <td className="p-3 text-muted-foreground">{payment.operatorEmail}</td>
                     <td className="p-3 text-muted-foreground">{payment.cropName}</td>
                     <td className="p-3 text-right font-medium tabular-nums">{formatBDT(payment.amount)}</td>
-                    <td className="p-3 text-muted-foreground">{payment.cardType ?? "—"}</td>
+                    <td className="p-3 text-muted-foreground">{payment.provider ?? "Stripe"}</td>
                     <td className="p-3"><StatusBadge status={payment.status} /></td>
                     <td className="p-3 text-muted-foreground">{formatDate(payment.createdAt)}</td>
                   </tr>

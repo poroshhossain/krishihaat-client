@@ -6,7 +6,7 @@ export const metadata = { title: "Transactions" };
 export default function AdminTransactionsPage() {
   return (
     <section className="space-y-6">
-      <PageHeader eyebrow="Admin workspace" title="Transactions" description="All SSLCommerz payments recorded by the marketplace." />
+      <PageHeader eyebrow="Admin workspace" title="Transactions" description="All Stripe payments recorded by the marketplace." />
       <AdminTransactionsPanel />
     </section>
   );

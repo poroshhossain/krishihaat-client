@@ -101,8 +101,8 @@ Role shown in the UI comes from `useSession()` / server session (which includes 
 ### 4.3 Payment redirect flow
 
 ```
-POST /api/payments/initiate → { gatewayPageUrl } → window.location.assign(gatewayPageUrl)
-SSLCommerz posts callbacks to EXPRESS (not Next.js)
+POST /api/payments/checkout-session → { checkoutUrl } → window.location.assign(checkoutUrl)
+Stripe posts signed webhooks to EXPRESS (not Next.js)
 Browser returns to /payment/success | /payment/fail | /payment/cancel on this client
 Client page polls GET /api/orders/:id with Bearer token and shows the server's status
 ```

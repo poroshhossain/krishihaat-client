@@ -86,7 +86,7 @@ Rules:
 - `OrderCard` / `OrderTable` — buyer and operator variants.
 - `OrderStatusTimeline` — pending → confirmed → dispatched → delivered (or failed/cancelled/refund_pending).
 - `OrderSummary` — read-only amounts returned by the API.
-- `PayNowButton` — calls `POST /api/payments/initiate`, then redirects to `gatewayPageUrl`.
+- `PayNowButton` — calls `POST /api/payments/checkout-session`, then redirects to `checkoutUrl`.
 
 ### Payments
 

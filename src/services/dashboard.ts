@@ -1,6 +1,6 @@
 import { getBackendToken } from "@/lib/auth-utils";
 import { apiRequest } from "@/services/api";
-import type { Crop, Order, PaymentInitiation } from "@/types/api";
+import type { Crop, Order, PaymentVerification, CheckoutSession } from "@/types/api";
 
 export type BuyerStats = {
   totalOrders: number;
@@ -95,7 +95,7 @@ export const dashboardApi = {
     return { rows: extract(result, "orders"), total: result.total, page: result.page, totalPages: result.totalPages };
   },
   getMyPayments: async (params: { page?: number; limit?: number; status?: string } = {}) => {
-    const result = await apiRequest<PageResult<PaymentInitiation & Record<string, unknown>>>("/payments/my", {
+    const result = await apiRequest<PageResult<Record<string, unknown>>>("/payments/my", {
       token: await token(),
       query: { page: params.page, limit: params.limit, status: params.status },
     });
@@ -104,6 +104,14 @@ export const dashboardApi = {
   getOperatorStats: async () => apiRequest<OperatorStats>("/operator/dashboard", { token: await token() }),
   getBatchSummary: async (id: string) =>
     apiRequest<BatchSummary>(`/operator/batches/${id}/summary`, { token: await token() }),
+  verifyPayment: async (orderId: string) =>
+    apiRequest<PaymentVerification>(`/payments/verify/${orderId}`, { token: await token() }),
+  createCheckoutSession: async (orderId: string) =>
+    apiRequest<CheckoutSession>("/payments/checkout-session", {
+      method: "POST",
+      token: await token(),
+      body: { orderId },
+    }),
   getAdminStats: async () => apiRequest<AdminStats>("/admin/stats", { token: await token() }),
   getAdminUsers: async (params: { page?: number; limit?: number; role?: string; search?: string } = {}) => {
     const result = await apiRequest<PageResult<SafeUserRow>>("/admin/users", {

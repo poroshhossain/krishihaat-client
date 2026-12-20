@@ -16,7 +16,7 @@ import { useAuthorization } from "@/hooks/use-authorization";
 import { formatBDT } from "@/lib/format";
 import { getBackendToken } from "@/lib/auth-utils";
 import { ApiRequestError, apiRequest } from "@/services/api";
-import type { Batch, Order, PaymentInitiation } from "@/types/api";
+import type { Batch, CheckoutSession, Order } from "@/types/api";
 
 const districtOptions = BD_DIVISIONS.flatMap((division) =>
   division.districts.map((district) => ({ value: district, label: district, group: division.name })),
@@ -75,13 +75,13 @@ export function PreOrderForm({ batch }: { batch: Batch }) {
           deliveryAddress: values.address,
         },
       });
-      const payment = await apiRequest<PaymentInitiation>("/payments/initiate", {
+      const checkout = await apiRequest<CheckoutSession>("/payments/checkout-session", {
         method: "POST",
         token: token ?? undefined,
         body: { orderId: order._id },
       });
-      toast.success("Order created. Redirecting to secure payment…");
-      window.location.assign(payment.gatewayPageUrl);
+      toast.success("Order created. Redirecting to secure Stripe Checkout…");
+      window.location.assign(checkout.checkoutUrl);
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not place your order");
     }

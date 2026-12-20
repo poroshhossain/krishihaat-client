@@ -63,7 +63,7 @@
 
 - `DashboardShell`, sidebar, topbar; DAL role checks per page.
 - Pre-order form: quantity + delivery details only; POST `/api/orders`; display server-computed total.
-- Pay-now: POST `/api/payments/initiate`, redirect to gateway.
+- Pay-now: POST `/api/payments/checkout-session`, redirect to Stripe Checkout.
 - Orders/payments paginated tables with status timeline/badges.
 - Harvest Assistant chat with prompt length counter, loading/error/empty replies, real batch links.
 

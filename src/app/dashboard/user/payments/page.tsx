@@ -9,7 +9,7 @@ export default function PaymentsPage() {
       <PageHeader
         eyebrow="Buyer workspace"
         title="Payments"
-        description="Your secure SSLCommerz payment history."
+        description="Your secure Stripe payment history."
       />
       <UserPaymentList />
     </section>

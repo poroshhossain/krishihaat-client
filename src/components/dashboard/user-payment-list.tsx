@@ -19,7 +19,7 @@ type PaymentRow = {
   tranId: string;
   amount: number;
   status: string;
-  cardType?: string;
+  provider?: string;
   cropName?: string;
   batchId?: string;
   orderId?: string;
@@ -81,7 +81,7 @@ export function UserPaymentList() {
                     <td className="p-3 font-medium">{payment.cropName ?? "Harvest order"}</td>
                     <td className="p-3 text-right font-medium tabular-nums">{formatBDT(payment.amount)}</td>
                     <td className="p-3 font-mono text-xs">{payment.tranId}</td>
-                    <td className="p-3 text-muted-foreground">{payment.cardType ?? "—"}</td>
+                    <td className="p-3 text-muted-foreground">{payment.provider ?? "Stripe"}</td>
                     <td className="p-3"><StatusBadge status={payment.status} /></td>
                     <td className="p-3 text-muted-foreground">{formatDate(payment.createdAt)}</td>
                   </tr>
