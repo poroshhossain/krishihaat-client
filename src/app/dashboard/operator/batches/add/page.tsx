@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { PermissionGuard } from "@/components/auth/permission-guard";
 import { AddBatchForm } from "@/components/operator/add-batch-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,7 @@ export default function AddBatchPage() {
     <section className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-4">
         <Button asChild variant="ghost" size="sm" className="-ml-3">
-          <Link href="/dashboard/operator">← Back to grower dashboard</Link>
+          <Link href="/dashboard/operator/batches">← Back to my batches</Link>
         </Button>
         <PageHeader
           eyebrow="Harvests"
@@ -21,11 +20,9 @@ export default function AddBatchPage() {
         />
       </div>
 
-      <PermissionGuard allow="batchManager">
-        <div className="rounded-2xl border bg-card p-6 card-shadow sm:p-8">
-          <AddBatchForm />
-        </div>
-      </PermissionGuard>
+      <div className="rounded-2xl border bg-card p-6 card-shadow sm:p-8">
+        <AddBatchForm />
+      </div>
     </section>
   );
 }

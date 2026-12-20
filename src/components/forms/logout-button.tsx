@@ -17,7 +17,7 @@ export function LogoutButton({ variant = "outline" }: { variant?: "outline" | "g
         onSuccess: () => {
           clearBackendTokenCache();
           toast.success("Signed out");
-          router.push("/login");
+          router.replace("/login");
           router.refresh();
         },
       },

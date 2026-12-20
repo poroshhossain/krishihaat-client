@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { VERIFICATION_MESSAGE } from "@/constants/app";
 import { useAuthorization } from "@/hooks/use-authorization";
+import { dashboardHome } from "@/lib/navigation";
 import type { SafeUser } from "@/lib/auth-utils";
 import {
   canAccessAdminArea,
@@ -138,7 +139,7 @@ export function PermissionGuard({
       description={`This area requires ${rules.map((rule) => ruleLabels[rule]).join(" or ")}.`}
       action={
         <Button asChild variant="outline">
-          <Link href="/dashboard">Go to dashboard</Link>
+          <Link href={dashboardHome(user.role)}>Go to dashboard</Link>
         </Button>
       }
     />

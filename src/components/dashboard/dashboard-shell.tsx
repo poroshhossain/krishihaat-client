@@ -19,6 +19,9 @@ export function DashboardShell({
   title,
   description,
   user,
+  dashboardHref,
+  profileHref,
+  signingOut,
   onSignOut,
   actions,
   children,
@@ -27,7 +30,10 @@ export function DashboardShell({
   items: DashboardNavItem[];
   title: string;
   description?: string;
-  user?: { name: string; email: string; image?: string };
+  user?: { name: string; email: string; image?: string; role: "user" | "operator" | "admin" };
+  dashboardHref?: string;
+  profileHref?: string;
+  signingOut?: boolean;
   onSignOut?: () => void;
   actions?: ReactNode;
   children: ReactNode;
@@ -51,6 +57,9 @@ export function DashboardShell({
           description={description}
           onMenuClick={() => setMobileOpen(true)}
           user={user}
+          dashboardHref={dashboardHref}
+          profileHref={profileHref}
+          signingOut={signingOut}
           onSignOut={onSignOut}
           actions={actions}
         />

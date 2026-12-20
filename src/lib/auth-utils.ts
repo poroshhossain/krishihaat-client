@@ -2,38 +2,9 @@
 
 import { authClient } from "@/lib/auth-client";
 import { canManageBatches as hasBatchPermission } from "@/lib/permissions";
+import type { SafeUser } from "@/lib/session-user";
 
-export type SafeUser = {
-  id: string;
-  name: string;
-  email: string;
-  role: "user" | "operator" | "admin";
-  isVerified: boolean;
-  farmName?: string | null;
-};
-
-type SessionUserLike = {
-  id: string;
-  name: string;
-  email: string;
-  role?: string | null;
-  isVerified?: boolean | null;
-  farmName?: string | null;
-};
-
-/** Only non-sensitive identity/authorization fields ever leave this module. */
-export function toSafeUser(user: SessionUserLike): SafeUser {
-  const role =
-    user.role === "operator" || user.role === "admin" ? user.role : "user";
-  return {
-    id: user.id,
-    name: user.name,
-    email: user.email,
-    role,
-    isVerified: Boolean(user.isVerified),
-    farmName: user.farmName ?? undefined,
-  };
-}
+export { toSafeUser, type SafeUser } from "@/lib/session-user";
 
 const TOKEN_TTL_MS = 10 * 60 * 1000; // safely below the 15-minute JWT expiry
 

@@ -36,7 +36,7 @@ export function OperatorDashboardContent() {
               </div>
             </div>
             <Button asChild className="shrink-0 self-start">
-              <Link href="/dashboard/batches/add">
+              <Link href="/dashboard/operator/batches/add">
                 <Plus aria-hidden="true" />
                 Add batch
               </Link>

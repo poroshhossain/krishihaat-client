@@ -1,4 +1,6 @@
-export type AppRole = "user" | "operator" | "admin";
+import type { AppRole } from "@/lib/session-user";
+
+export type { AppRole };
 
 /** Narrow identity used for UI gating. Never an authorization boundary. */
 export interface SessionIdentity {

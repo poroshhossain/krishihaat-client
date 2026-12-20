@@ -3,17 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { PanelLeftClose, PanelLeftOpen, type LucideIcon } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
+import type { DashboardNavItem } from "@/lib/dashboard-nav";
 import { cn } from "@/lib/utils";
 
-export type DashboardNavItem = {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-};
+export type { DashboardNavItem } from "@/lib/dashboard-nav";
 
 export function DashboardNav({
   items,

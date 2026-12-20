@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { ArrowLeft, Menu } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { AvatarDropdown } from "@/components/shared/avatar-dropdown";
@@ -13,6 +14,9 @@ export function DashboardTopbar({
   description,
   onMenuClick,
   user,
+  dashboardHref = "/dashboard/user",
+  profileHref = "/dashboard/user/profile",
+  signingOut = false,
   onSignOut,
   actions,
   className,
@@ -20,7 +24,10 @@ export function DashboardTopbar({
   title: string;
   description?: string;
   onMenuClick: () => void;
-  user?: { name: string; email: string; image?: string };
+  user?: { name: string; email: string; image?: string; role: "user" | "operator" | "admin" };
+  dashboardHref?: string;
+  profileHref?: string;
+  signingOut?: boolean;
   onSignOut?: () => void;
   actions?: ReactNode;
   className?: string;
@@ -43,6 +50,12 @@ export function DashboardTopbar({
         <Menu aria-hidden="true" />
       </Button>
 
+      <Button asChild variant="ghost" size="icon-sm" className="hidden sm:inline-flex">
+        <Link href="/" aria-label="Back to home">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
+      </Button>
+
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold text-foreground">{title}</p>
         {description ? (
@@ -55,7 +68,20 @@ export function DashboardTopbar({
           <SearchInput placeholder="Search…" aria-label="Search dashboard" />
         </div>
         {actions}
-        {user ? <AvatarDropdown name={user.name} email={user.email} image={user.image} onSignOut={onSignOut} /> : null}
+        {user ? (
+          <div className="flex items-center gap-2">
+            <AvatarDropdown
+              name={user.name}
+              email={user.email}
+              image={user.image}
+              role={user.role}
+              dashboardHref={dashboardHref}
+              profileHref={profileHref}
+              onSignOut={onSignOut}
+              signingOut={signingOut}
+            />
+          </div>
+        ) : null}
       </div>
     </header>
   );

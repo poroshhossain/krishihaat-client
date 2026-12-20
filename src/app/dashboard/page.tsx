@@ -1,18 +1,9 @@
-import { EmptyState } from "@/components/shared/empty-state";
-import { PageHeader } from "@/components/shared/page-header";
+import { redirect } from "next/navigation";
 
-export default function DashboardPage() {
-  return (
-    <section className="space-y-6">
-      <PageHeader
-        eyebrow="Your workspace"
-        title="Dashboard"
-        description="Role-specific overview will appear here."
-      />
-      <EmptyState
-        title="Dashboard setup in progress"
-        description="Buyer, operator and admin areas are added in the next phases."
-      />
-    </section>
-  );
+import { requireRole } from "@/lib/dashboard-access";
+import { dashboardHome } from "@/lib/navigation";
+
+export default async function DashboardPage() {
+  const user = await requireRole(["user", "operator", "admin"]);
+  redirect(dashboardHome(user.role));
 }
