@@ -55,11 +55,12 @@ export default async function BatchDetailPage({ params }: BatchDetailProps) {
   }
 
   const user = await getServerSession();
+  const preorderPath = `/batches/${id}/preorder`;
   const ctaHref = user
     ? user.role === "user"
-      ? "/dashboard/user/orders"
+      ? preorderPath
       : dashboardHome(user.role)
-    : `/login?redirect=${encodeURIComponent(`/batches/${id}`)}`;
+    : `/login?redirect=${encodeURIComponent(preorderPath)}`;
   const soldOut = batch.availableKg <= 0;
   const availablePercent = batch.totalKg > 0
     ? Math.min(100, Math.max(0, Math.round((batch.availableKg / batch.totalKg) * 100)))
@@ -133,7 +134,13 @@ export default async function BatchDetailPage({ params }: BatchDetailProps) {
                 </div>
                 <Button asChild size="lg" className="w-full">
                   <Link href={soldOut ? "/batches" : ctaHref}>
-                    {soldOut ? "Browse other harvests" : user ? "Pre-order this harvest" : "Sign in to pre-order"}
+                    {soldOut
+                      ? "Browse other harvests"
+                      : !user
+                        ? "Sign in to pre-order"
+                        : user.role === "user"
+                          ? "Pre-order this harvest"
+                          : "Go to dashboard"}
                   </Link>
                 </Button>
                 {!user ? (

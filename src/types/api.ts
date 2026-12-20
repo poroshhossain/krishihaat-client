@@ -37,6 +37,7 @@ export type Crop = {
 
 export type Batch = {
   _id: string;
+  operatorId?: string;
   cropId: string | { _id: string; name: string };
   cropName: string;
   category: string;
@@ -47,6 +48,7 @@ export type Batch = {
   harvestDate: string;
   totalKg: number;
   availableKg: number;
+  reservedKg?: number;
   pricePerKg: number;
   minOrderKg: number;
   deliveryCharge: number;
@@ -54,6 +56,32 @@ export type Batch = {
   operatorName: string;
   operatorEmail: string;
   farmName: string;
+};
+
+export type Order = {
+  _id: string;
+  batchId: string;
+  batchTitle: string;
+  quantityKg: number;
+  pricePerKg: number;
+  deliveryCharge: number;
+  totalAmount: number;
+  status: string;
+  paymentStatus: string;
+  tranId: string;
+  buyerName: string;
+  buyerEmail: string;
+  buyerPhone?: string;
+  deliveryAddress?: string;
+  deliveryDistrict?: string;
+  createdAt: string;
+};
+
+export type PaymentInitiation = {
+  gatewayPageUrl: string;
+  sessionKey: string;
+  tranId: string;
+  amount: number;
 };
 
 export type BatchPage = {
