@@ -13,7 +13,7 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/batches", label: "Harvest batches" },
   { href: "/crops", label: "Crops" },
-  { href: "/ai", label: "AI Assistant" },
+  { href: "/ai-assistant", label: "AI Assistant" },
   { href: "/about", label: "About KrishiHaat" },
 ];
 

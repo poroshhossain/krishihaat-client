@@ -107,6 +107,35 @@ export type PaymentVerification = {
   failureReason?: string | null;
 };
 
+export type AssistantBatch = {
+  id: string;
+  link: string;
+  title: string;
+  cropName: string;
+  category: string;
+  district: string;
+  harvestDate: string;
+  availableKg: number;
+  totalKg: number;
+  pricePerKg: number;
+  minOrderKg: number;
+  deliveryCharge: number;
+  operatorName: string;
+  farmName: string;
+};
+
+export type AssistantResponse = {
+  answer: string;
+  intent: {
+    crop?: string;
+    district?: string;
+    quantityKg?: number;
+    harvestMonth?: string;
+  };
+  batches: AssistantBatch[];
+  meta: { model: string; matched: number };
+};
+
 export type BatchPage = {
   batches: Batch[];
   total: number;

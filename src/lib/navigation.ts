@@ -25,6 +25,6 @@ export const ROLE_LABEL: Record<AppRole, string> = {
 export const PUBLIC_NAV = [
   { href: "/", label: "Home" },
   { href: "/batches", label: "Harvest Batches" },
-  { href: "/ai", label: "AI Assistant" },
+  { href: "/ai-assistant", label: "AI Assistant" },
   { href: "/about", label: "About" },
 ] as const;
