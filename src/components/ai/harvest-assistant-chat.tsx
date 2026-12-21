@@ -85,6 +85,7 @@ export function HarvestAssistantChat() {
       ]);
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Please try again shortly.";
+      toast.error(detail);
       setMessages((current) => [
         ...current,
         {

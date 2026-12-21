@@ -70,7 +70,7 @@ export function DashboardLayoutClient({
       description={meta.description}
       user={
         user
-          ? { name: user.name, email: user.email, role: user.role }
+          ? { name: user.name, email: user.email, role: user.role, image: user.image ?? undefined }
           : undefined
       }
       dashboardHref={dashboardHome(role)}

@@ -12,8 +12,10 @@ export function dashboardHome(role: AppRole): string {
   return DASHBOARD_HOME[role];
 }
 
+/** Single shared profile route for every authenticated role. */
 export function dashboardProfile(role: AppRole): string {
-  return `${DASHBOARD_HOME[role]}/profile`;
+  void role; // One shared profile route for all roles.
+  return "/dashboard/profile";
 }
 
 export const ROLE_LABEL: Record<AppRole, string> = {

@@ -18,6 +18,7 @@ export function OperatorBatchesTable() {
   const [batches, setBatches] = useState<Batch[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<Batch | null>(null);
+  const [cancelling, setCancelling] = useState<Batch | null>(null);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -103,7 +104,7 @@ export function OperatorBatchesTable() {
             <Button size="sm" disabled={busy} onClick={() => void changeStatus(batch, "delivered")}>Deliver</Button>
           ) : null}
           {batch.status === "open" ? (
-            <Button variant="outline" size="sm" disabled={busy} onClick={() => void changeStatus(batch, "cancelled")}>Cancel</Button>
+            <Button variant="outline" size="sm" disabled={busy} onClick={() => setCancelling(batch)}>Cancel</Button>
           ) : null}
           <Button asChild variant="ghost" size="sm"><Link href={`/dashboard/operator/my-batches/${batch._id}`}>Orders</Link></Button>
           <Button variant="ghost" size="sm" disabled={busy} onClick={() => setDeleting(batch)}>Delete</Button>
@@ -140,6 +141,20 @@ export function OperatorBatchesTable() {
         destructive
         loading={busy}
         onConfirm={remove}
+      />
+      <ConfirmDialog
+        open={Boolean(cancelling)}
+        onOpenChange={(open) => { if (!open) setCancelling(null); }}
+        title="Cancel this batch?"
+        description="Paid orders on this batch will be marked refund_pending and require a manual refund. Stock will not be restored automatically."
+        confirmLabel="Cancel batch"
+        destructive
+        loading={busy}
+        onConfirm={async () => {
+          if (!cancelling) return;
+          await changeStatus(cancelling, "cancelled");
+          setCancelling(null);
+        }}
       />
     </>
   );

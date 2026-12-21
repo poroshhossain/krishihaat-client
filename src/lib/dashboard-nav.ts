@@ -25,13 +25,13 @@ export const DASHBOARD_NAV: Record<AppRole, DashboardNavItem[]> = {
     { label: "Overview", href: "/dashboard/user", icon: LayoutDashboard },
     { label: "My Orders", href: "/dashboard/user/orders", icon: ShoppingBag },
     { label: "Payments", href: "/dashboard/user/payments", icon: CreditCard },
-    { label: "Profile", href: "/dashboard/user/profile", icon: UserRound },
+    { label: "Profile", href: "/dashboard/profile", icon: UserRound },
   ],
   operator: [
     { label: "Overview", href: "/dashboard/operator", icon: Sprout },
     { label: "Add Batch", href: "/dashboard/operator/add-batch", icon: Plus },
     { label: "My Batches", href: "/dashboard/operator/my-batches", icon: Package },
-    { label: "Profile", href: "/dashboard/operator/profile", icon: UserRound },
+    { label: "Profile", href: "/dashboard/profile", icon: UserRound },
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
@@ -39,7 +39,7 @@ export const DASHBOARD_NAV: Record<AppRole, DashboardNavItem[]> = {
     { label: "Manage Users", href: "/dashboard/admin/users", icon: UsersRound },
     { label: "All Batches", href: "/dashboard/admin/batches", icon: Package },
     { label: "Transactions", href: "/dashboard/admin/transactions", icon: WalletCards },
-    { label: "Profile", href: "/dashboard/admin/profile", icon: Settings2 },
+    { label: "Profile", href: "/dashboard/profile", icon: Settings2 },
   ],
 };
 

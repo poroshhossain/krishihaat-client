@@ -7,6 +7,10 @@ export type SafeUser = {
   email: string;
   role: AppRole;
   isVerified: boolean;
+  image?: string | null;
+  phone?: string | null;
+  district?: string | null;
+  address?: string | null;
   farmName?: string | null;
 };
 
@@ -16,6 +20,10 @@ type SessionUserLike = {
   email: string;
   role?: string | null;
   isVerified?: boolean | null;
+  image?: string | null;
+  phone?: string | null;
+  district?: string | null;
+  address?: string | null;
   farmName?: string | null;
 };
 
@@ -28,6 +36,10 @@ export function toSafeUser(user: SessionUserLike): SafeUser {
     email: user.email,
     role,
     isVerified: Boolean(user.isVerified),
+    image: user.image ?? undefined,
+    phone: user.phone ?? undefined,
+    district: user.district ?? undefined,
+    address: user.address ?? undefined,
     farmName: user.farmName ?? undefined,
   };
 }

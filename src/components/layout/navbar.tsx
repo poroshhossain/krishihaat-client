@@ -83,6 +83,7 @@ export function Navbar({ className }: { className?: string }) {
             <AvatarDropdown
               name={user.name}
               email={user.email}
+              image={user.image ?? undefined}
               role={user.role}
               dashboardHref={dashboardHome(user.role)}
               profileHref={dashboardProfile(user.role)}
