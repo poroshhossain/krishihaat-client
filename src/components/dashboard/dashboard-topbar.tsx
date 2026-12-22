@@ -15,7 +15,7 @@ export function DashboardTopbar({
   onMenuClick,
   user,
   dashboardHref = "/dashboard/user",
-  profileHref = "/dashboard/user/profile",
+  profileHref = "/dashboard/profile",
   signingOut = false,
   onSignOut,
   actions,

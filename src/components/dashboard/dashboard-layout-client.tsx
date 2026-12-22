@@ -15,7 +15,7 @@ import { dashboardHome, dashboardProfile } from "@/lib/navigation";
 import type { SafeUser } from "@/lib/session-user";
 
 function pageMeta(pathname: string): { title: string; description: string } {
-  if (pathname.includes("/batches/add")) {
+  if (pathname.includes("/dashboard/operator/add-batch")) {
     return { title: "Add batch", description: "Publish a new harvest for buyers" };
   }
   if (pathname.startsWith("/dashboard/admin")) {

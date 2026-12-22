@@ -35,7 +35,7 @@ export function EditBatchForm({ id }: { id: string }) {
       const token = await getBackendToken();
       await apiRequest(`/batches/${id}`, { method: "PATCH", token: token ?? undefined, body: values });
       toast.success("Batch updated");
-      router.push("/dashboard/operator/batches");
+      router.push("/dashboard/operator/my-batches");
       router.refresh();
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not update the batch");

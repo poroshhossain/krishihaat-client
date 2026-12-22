@@ -16,7 +16,7 @@ export function AddBatchForm() {
       const token = await getBackendToken();
       await apiRequest<Batch>("/batches", { method: "POST", body: values, token: token ?? undefined });
       toast.success("Your batch is live");
-      router.push("/dashboard/operator/batches");
+      router.push("/dashboard/operator/my-batches");
       router.refresh();
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not publish the batch");

@@ -1,13 +1,8 @@
-import { DashboardPlaceholder } from "@/components/dashboard/dashboard-placeholder";
+import { redirect } from "next/navigation";
 
 export const metadata = { title: "Transactions" };
 
+/** Legacy alias kept so bookmarked links land on the real transactions table. */
 export default function AdminPaymentsPage() {
-  return (
-    <DashboardPlaceholder
-      eyebrow="Admin workspace"
-      title="Transactions"
-      description="Inspect payments and settlement activity."
-    />
-  );
+  redirect("/dashboard/admin/transactions");
 }
