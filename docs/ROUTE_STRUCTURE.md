@@ -1,6 +1,6 @@
 # KrishiHaat Client — Route Structure (Proposed)
 
-> **Status:** For review. No files were created under `src/app` in this phase.
+> **Status:** Historical design proposal. Implemented routes are defined under `src/app` and wired in `src/lib/navigation.ts` and `src/lib/dashboard-nav.ts`; e.g. `/dashboard/user/orders`, `/dashboard/operator/my-batches`, `/dashboard/operator/add-batch`, `/dashboard/admin/transactions`, `/ai-assistant`. `/dashboard/admin/payments` now redirects to `/dashboard/admin/transactions`.
 > Conventions follow the installed Next.js 16 App Router: folders define URL segments, route groups `(group)` are omitted from URLs, `params`/`searchParams` are Promises, and `loading.tsx` / `error.tsx` / `not-found.tsx` are per-segment UI boundaries.
 
 ## 1. URL map

@@ -1,10 +1,32 @@
 # KrishiHaat Client
 
-Next.js frontend for **KrishiHaat**, a Bangladesh-focused agricultural pre-order marketplace. This repository is separate from `krishihaat-server`; all data comes from its REST API.
+Next.js frontend for **KrishiHaat**, a Bangladesh-focused farm-to-home harvest pre-order marketplace. This repository is separate from `krishihaat-server`; all data comes from its REST API.
+
+- **Live site:** https://krishihaat.vercel.app
+- **Purpose:** verified grower groups publish upcoming harvest batches; buyers pre-order kilograms and pay online before the harvest is picked; admins manage crops, operator verification and analytics.
+- **AI:** *KrishiHaat Harvest Assistant* (`/ai-assistant`) — Gemini-powered, grounded in real open batches from MongoDB. Buyers describe the crop, district or quantity they need and receive recommendations linking to actual batches.
+
+### Development test accounts (seeded locally)
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `poroshdevhub@gmail.com` | `ASDasd123@` |
+| Verified operator | `operator1@krishihaat.test` | `ASDasd123@` |
+| Verified operator | `operator2@krishihaat.test` | `ASDasd123@` |
+| Buyer | `buyer1@krishihaat.test` | `ASDasd123@` |
+
+### Key features
+
+- **Public marketplace:** animated hero, 6 latest in-stock harvests, 4-step how-it-works, about page, server-side search/category/district filtering, sorting and 9-per-page pagination on `/batches` (all URL-backed), sold-out badges, batch detail with live availability progress bar and operator summary.
+- **Authentication:** Better Auth sign-up/sign-in (email + Google), 64-district dropdown, password rules, operator farm name, post-login redirect to the requested page, role-aware navbar dropdown and dashboard guards.
+- **Buyer dashboard:** aggregate stats, status-filtered orders, payment history and profile editing with immediate navbar refresh.
+- **Operator dashboard:** verification banner, add/edit/delete batches, confirmation modals, status transitions (open → dispatched → delivered, or cancel with refund pending) and per-batch buyer list with summary.
+- **Admin dashboard:** aggregation-backed analytics and revenue chart, crop CRUD, user verification, all-batch listing and transaction history with total valid revenue.
+- **Checkout & feedback:** server-priced BDT orders, Stripe Checkout with success/cancel/fail pages, Sonner toasts, loading skeletons, empty states and a farm-themed 404 page.
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui · Motion · Better Auth · React Hook Form · Zod · Sonner · Lucide React.
+Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui (Radix UI primitives, `class-variance-authority`, `clsx`, `tailwind-merge`) · Motion (`motion`) · Better Auth (`better-auth`) · React Hook Form · Zod · Sonner · Lucide React. The admin revenue chart is a dependency-free CSS/SVG component built on brand tokens.
 
 ## Getting started
 
@@ -24,7 +46,9 @@ Open `http://localhost:3000`.
 | `NEXT_PUBLIC_AUTH_URL`     | public | Express server hosting Better Auth, e.g. `http://localhost:5000` |
 | `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | public | Set `true` only when Google OAuth is configured on the server; shows the real Google button |
 
-Server-only auth secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`) live in `krishihaat-server/.env`. This app hosts no auth endpoints.
+For production, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_AUTH_URL` to the deployed Express API origin, and add the deployed frontend origin (`https://krishihaat.vercel.app`) to the server's `CORS_ORIGINS` — which also registers it as a Better Auth trusted origin.
+
+Server-only secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`, `STRIPE_*`, `GEMINI_API_KEY`) live in `krishihaat-server/.env`. The Gemini key is never sent to the browser. This app hosts no auth endpoints.
 
 ## Scripts
 
@@ -46,7 +70,6 @@ src/
     (auth)/        # login, register
     dashboard/     # role-based dashboards
     payment/       # gateway return pages
-    api/auth/      # Better Auth handler
   components/
     ui/            # shadcn/ui primitives
     shared/        # loading, error, empty states
