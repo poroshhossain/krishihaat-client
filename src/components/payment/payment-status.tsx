@@ -197,7 +197,7 @@ function PaymentFacts({ payment, compact = false }: { payment: PaymentVerificati
       <Fact label="Harvest" value={payment.batchTitle} />
       <Fact label="Crop" value={payment.cropName} />
       <Fact label="Quantity" value={`${payment.quantityKg} kg`} />
-      <Fact label="Total" value={`${formatBDT(payment.totalAmount)} ${payment.currency.toUpperCase()}`} />
+      <Fact label="Total" value={formatBDT(payment.totalAmount)} />
       {compact ? null : <Fact label="Transaction" value={payment.tranId} />}
       {payment.paidAt ? <Fact label="Paid at" value={formatDate(payment.paidAt)} /> : null}
     </div>

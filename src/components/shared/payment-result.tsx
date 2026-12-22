@@ -24,7 +24,7 @@ export function PaymentResult({
       <h1 className={cn("text-2xl font-semibold", toneClass)}>{title}</h1>
       <p className="text-sm text-muted-foreground">{description}</p>
       <Button asChild variant="outline">
-        <Link href="/dashboard/orders">Go to my orders</Link>
+        <Link href="/dashboard/user/orders">Go to my orders</Link>
       </Button>
     </div>
   );
