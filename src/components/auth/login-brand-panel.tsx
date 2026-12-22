@@ -16,7 +16,7 @@ export function LoginBrandPanel() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <aside className="relative hidden min-h-screen w-full flex-col justify-between overflow-hidden bg-forest-deep px-10 py-10 text-white lg:flex xl:px-14 xl:py-12">
+    <aside className="relative hidden min-h-screen w-full flex-col justify-between overflow-hidden bg-forest-deep px-10 py-10 text-white lg:flex lg:w-[46%] lg:shrink-0 xl:px-14 xl:py-12">
       <HarvestLandscape />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/70 to-forest-deep/10" />
 
@@ -53,7 +53,7 @@ export function LoginBrandPanel() {
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut", delay: 0.16 }}
-        className="relative z-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-6"
+        className="relative z-10 grid grid-cols-1 gap-3 border-t border-white/15 pt-6 xl:grid-cols-3 xl:gap-4"
       >
         {trustSignals.map((signal) => {
           const Icon = signal.icon;
