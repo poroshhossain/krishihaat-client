@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
+import { Pagination } from "@/components/shared/pagination";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,18 +15,40 @@ import { getBackendToken } from "@/lib/auth-utils";
 import { ApiRequestError, apiRequest } from "@/services/api";
 import type { Batch } from "@/types/api";
 
+const PAGE_SIZE = 9;
+
+type MinePage = {
+  batches: Batch[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
+
 export function OperatorBatchesTable() {
   const [batches, setBatches] = useState<Batch[]>([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<Batch | null>(null);
   const [cancelling, setCancelling] = useState<Batch | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (requestedPage: number) => {
     try {
       const token = await getBackendToken();
-      const data = await apiRequest<Batch[]>("/batches/mine", { token: token ?? undefined });
-      setBatches(data);
+      const data = await apiRequest<MinePage>("/batches/mine", {
+        query: { page: requestedPage, limit: PAGE_SIZE },
+        token: token ?? undefined,
+      });
+      if (data.totalPages > 0 && requestedPage > data.totalPages) {
+        setPage(data.totalPages);
+        return;
+      }
+      setBatches(data.batches);
+      setTotal(data.total);
+      setTotalPages(Math.max(1, data.totalPages));
+      setPage(data.page);
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not load your batches");
     } finally {
@@ -34,9 +57,9 @@ export function OperatorBatchesTable() {
   }, []);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => void load());
+    const frame = requestAnimationFrame(() => void load(page));
     return () => cancelAnimationFrame(frame);
-  }, [load]);
+  }, [load, page]);
 
   const changeStatus = async (batch: Batch, status: string) => {
     setBusy(true);
@@ -48,7 +71,7 @@ export function OperatorBatchesTable() {
         body: { status },
       });
       toast.success(`Batch marked ${status}`);
-      await load();
+      await load(page);
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not update batch");
     } finally {
@@ -64,7 +87,7 @@ export function OperatorBatchesTable() {
       await apiRequest(`/batches/${deleting._id}`, { method: "DELETE", token: token ?? undefined });
       toast.success("Batch deleted");
       setDeleting(null);
-      await load();
+      await load(page);
     } catch (error) {
       toast.error(error instanceof ApiRequestError ? error.message : "Could not delete batch");
     } finally {
@@ -126,10 +149,16 @@ export function OperatorBatchesTable() {
   }
 
   return (
-    <>
+    <div className="space-y-4">
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="space-y-4 pt-6">
           <DataTable caption="Your batches" columns={columns} data={batches} getRowKey={(batch) => batch._id} />
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+            <p>
+              Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + batches.length} of {total} batches
+            </p>
+            <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          </div>
         </CardContent>
       </Card>
       <ConfirmDialog
@@ -156,6 +185,6 @@ export function OperatorBatchesTable() {
           setCancelling(null);
         }}
       />
-    </>
+    </div>
   );
 }
