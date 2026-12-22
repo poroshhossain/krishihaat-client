@@ -35,6 +35,7 @@ export type AdminStats = {
 
 export type SafeUserRow = {
   id: string;
+  _id?: string;
   name: string;
   email: string;
   image?: string;
@@ -118,7 +119,11 @@ export const dashboardApi = {
       token: await token(),
       query: { page: params.page, limit: params.limit, role: params.role, search: params.search },
     });
-    return { rows: extract(result, "users"), total: result.total, page: result.page, totalPages: result.totalPages };
+    const rows = extract(result, "users").map((row) => ({
+      ...row,
+      id: row.id || row._id || "",
+    }));
+    return { rows, total: result.total, page: result.page, totalPages: result.totalPages };
   },
   getAdminBatches: async (params: { page?: number; limit?: number; status?: string } = {}) => {
     const result = await apiRequest<PageResult<AdminBatchRow>>("/admin/batches", {
