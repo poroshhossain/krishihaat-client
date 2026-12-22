@@ -75,9 +75,15 @@ export function BatchCard({ batch, className }: { batch: Batch; className?: stri
             <p className="text-lg font-semibold text-primary">{formatBDT(batch.pricePerKg)}</p>
             <p className="text-xs text-muted-foreground">per kg</p>
           </div>
-          <Button asChild size="sm">
-            <Link href={`/batches/${batch._id}`}>View Details</Link>
-          </Button>
+          {batch.availableKg <= 0 ? (
+            <Button type="button" size="sm" disabled>
+              Sold out
+            </Button>
+          ) : (
+            <Button asChild size="sm">
+              <Link href={`/batches/${batch._id}`}>View Details</Link>
+            </Button>
+          )}
         </CardFooter>
       </Card>
     </motion.div>

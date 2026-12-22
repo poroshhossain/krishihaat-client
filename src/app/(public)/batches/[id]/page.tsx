@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BatchDetailImage } from "@/components/batches/batch-detail-image";
+import { PreOrderCta } from "@/components/batches/pre-order-cta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,7 +12,6 @@ import { Container } from "@/components/shared/container";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { RetryError } from "@/components/shared/retry-error";
 import { APP_NAME } from "@/constants/app";
-import { dashboardHome } from "@/lib/navigation";
 import { getServerSession } from "@/lib/server-auth";
 import { formatBDT, formatDate } from "@/lib/format";
 import { ApiRequestError } from "@/services/api";
@@ -55,12 +55,6 @@ export default async function BatchDetailPage({ params }: BatchDetailProps) {
   }
 
   const user = await getServerSession();
-  const preorderPath = `/batches/${id}/preorder`;
-  const ctaHref = user
-    ? user.role === "user"
-      ? preorderPath
-      : dashboardHome(user.role)
-    : `/login?redirect=${encodeURIComponent(preorderPath)}`;
   const soldOut = batch.availableKg <= 0;
   const availablePercent = batch.totalKg > 0
     ? Math.min(100, Math.max(0, Math.round((batch.availableKg / batch.totalKg) * 100)))
@@ -132,22 +126,13 @@ export default async function BatchDetailPage({ params }: BatchDetailProps) {
                   </div>
                   <p className="type-caption text-muted-foreground">{availablePercent}% still available</p>
                 </div>
-                <Button asChild size="lg" className="w-full">
-                  <Link href={soldOut ? "/batches" : ctaHref}>
-                    {soldOut
-                      ? "Browse other harvests"
-                      : !user
-                        ? "Sign in to pre-order"
-                        : user.role === "user"
-                          ? "Pre-order this harvest"
-                          : "Go to dashboard"}
-                  </Link>
-                </Button>
-                {!user ? (
-                  <p className="text-center text-xs text-muted-foreground">
-                    You&apos;ll return to this harvest after signing in.
-                  </p>
-                ) : null}
+                <PreOrderCta
+                  batchId={id}
+                  status={batch.status}
+                  availableKg={batch.availableKg}
+                  harvestDate={batch.harvestDate}
+                  role={user?.role ?? null}
+                />
               </CardContent>
             </Card>
 
