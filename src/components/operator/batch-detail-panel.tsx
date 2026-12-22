@@ -3,7 +3,7 @@
 import {
   CircleDollarSign,
   Package,
-  UsersRound,
+  PackageOpen,
   Weight,
 } from "lucide-react";
 import { useState } from "react";
@@ -79,7 +79,7 @@ export function BatchDetailPanel({ id }: { id: string }) {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Total orders" value={stats.data.totalOrders} icon={Package} />
           <StatCard label="Total kg sold" value={`${stats.data.totalKgSold} kg`} icon={Weight} />
-          <StatCard label="Kg remaining" value={`${stats.data.kgRemaining} kg`} icon={UsersRound} tone="accent" />
+          <StatCard label="Kg remaining" value={`${stats.data.kgRemaining} kg`} icon={PackageOpen} tone="accent" />
           <StatCard label="Revenue" value={formatBDT(stats.data.revenue)} icon={CircleDollarSign} tone="success" />
         </div>
       )}
