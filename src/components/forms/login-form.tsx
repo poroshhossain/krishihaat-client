@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -175,12 +174,6 @@ export function LoginForm({
         </>
       ) : null}
 
-      <p className="text-center text-sm text-muted-foreground">
-        New to KrishiHaat?{" "}
-        <Link href="/register" className="font-medium text-primary hover:underline">
-          Create an account
-        </Link>
-      </p>
     </div>
   );
 }

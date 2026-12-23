@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Circle, ShoppingBasket, Sprout } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -299,12 +298,6 @@ export function RegisterForm() {
         {isSubmitting ? "Creating your account…" : "Create account"}
       </Button>
 
-      <p className="text-center text-sm text-muted-foreground">
-        Already growing with us?{" "}
-        <Link href="/login" className="font-medium text-primary hover:underline">
-          Sign in
-        </Link>
-      </p>
     </form>
   );
 }
