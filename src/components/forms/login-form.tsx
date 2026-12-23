@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -14,6 +13,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { clearBackendTokenCache } from "@/lib/auth-utils";
+import { dashboardHome } from "@/lib/navigation";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -46,7 +46,6 @@ export function LoginForm({
   redirectTo: string | null;
   googleEnabled: boolean;
 }) {
-  const router = useRouter();
   const [googleLoading, setGoogleLoading] = useState(false);
   const {
     register,
@@ -78,12 +77,12 @@ export function LoginForm({
       // Role comes from the server-issued session (DB-backed), not the client.
       const session = await authClient.getSession();
       const role = session?.data?.user?.role;
-      const destination =
-        redirectTo ?? (role === "operator" ? "/dashboard/operator" : "/dashboard");
+      const destination = redirectTo ?? (role ? dashboardHome(role) : "/dashboard");
 
       toast.success("Welcome back to KrishiHaat");
-      router.replace(destination);
-      router.refresh();
+      // Full navigation ensures the cross-origin session cookie reaches Next.js
+      // before the dashboard's server-side role guard runs.
+      window.location.assign(destination);
     } catch (cause) {
       toast.error(authErrorMessage(cause, "Could not sign in. Please try again."));
     }

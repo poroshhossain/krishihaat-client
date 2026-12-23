@@ -2,7 +2,7 @@
 
 import { LogIn, Menu, UserPlus } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { AvatarDropdown } from "@/components/shared/avatar-dropdown";
@@ -21,7 +21,6 @@ function isActive(pathname: string, href: string): boolean {
 
 export function Navbar({ className }: { className?: string }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, isPending } = useAuthorization();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -31,8 +30,7 @@ export function Navbar({ className }: { className?: string }) {
     setSigningOut(true);
     try {
       const ok = await signOutAndRedirect((path) => {
-        router.replace(path);
-        router.refresh();
+        window.location.assign(path);
       });
       if (!ok) return;
     } finally {

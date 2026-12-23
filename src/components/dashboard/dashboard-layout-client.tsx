@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
@@ -32,7 +32,6 @@ export function DashboardLayoutClient({
   children: ReactNode;
   user?: SafeUser | null;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const { user: clientUser } = useAuthorization();
   const [signingOut, setSigningOut] = useState(false);
@@ -46,8 +45,7 @@ export function DashboardLayoutClient({
     setSigningOut(true);
     try {
       await signOutAndRedirect((path) => {
-        router.replace(path);
-        router.refresh();
+        window.location.assign(path);
       });
     } finally {
       setSigningOut(false);
