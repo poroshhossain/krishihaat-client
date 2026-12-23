@@ -1,26 +1,207 @@
 @import "tailwindcss";
 
+/* KrishiHaat global design system — Premium Farm-to-Market */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --background: #f7f8f2;
+  --foreground: #17271e;
+  --card: #ffffff;
+  --card-foreground: #17271e;
+  --popover: #ffffff;
+  --popover-foreground: #17271e;
+  --primary: #176b45;
+  --primary-foreground: #ffffff;
+  --secondary: #65a66f;
+  --secondary-foreground: #17271e;
+  --accent: #e7b75b;
+  --accent-foreground: #17271e;
+  --muted: #eef2ec;
+  --muted-foreground: #667168;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #176b45;
+  --warning: #a8681b;
+  --border: #e5eae3;
+  --input: #e5eae3;
+  --ring: #176b45;
+
+  /* Extended surfaces */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #17271e;
+  --sidebar-accent: #eef2ec;
+
+  /* Chart series */
+  --chart-1: #176b45;
+  --chart-2: #65a66f;
+  --chart-3: #e7b75b;
+  --chart-4: #8fc99a;
+
+  /* Shape & motion */
+  --radius: 0.875rem;
+  --shadow-card: 0 1px 2px rgba(23, 39, 30, 0.05), 0 10px 24px rgba(23, 39, 30, 0.06);
+  --shadow-soft: 0 1px 2px rgba(23, 39, 30, 0.04);
+  --shadow-raised: 0 12px 32px rgba(23, 39, 30, 0.12);
+  --forest-deep: #0e4a31;
+  --fresh: #8fc99a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1712;
+    --foreground: #f2f7f2;
+    --card: #14231b;
+    --card-foreground: #f2f7f2;
+    --popover: #14231b;
+    --popover-foreground: #f2f7f2;
+    --primary: #65a66f;
+    --primary-foreground: #0b1f14;
+    --secondary: #1d3326;
+    --secondary-foreground: #f2f7f2;
+    --accent: #e7b75b;
+    --accent-foreground: #17271e;
+    --muted: #1d3326;
+    --muted-foreground: #a7b8ad;
+    --destructive: #f87171;
+    --destructive-foreground: #450a0a;
+    --success: #8fc99a;
+    --warning: #e7b75b;
+    --border: #243529;
+    --input: #243529;
+    --ring: #8fc99a;
+
+    --sidebar: #14231b;
+    --sidebar-foreground: #f2f7f2;
+    --sidebar-accent: #1d3326;
+
+    --chart-1: #8fc99a;
+    --chart-2: #65a66f;
+    --chart-3: #e7b75b;
+    --chart-4: #176b45;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.25);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-raised: 0 12px 32px rgba(0, 0, 0, 0.4);
+    --forest-deep: #082415;
+    --fresh: #a7d8a2;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-forest-deep: var(--forest-deep);
+  --color-fresh: var(--fresh);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Inter, Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Typography scale — one source of truth across all pages */
+@utility type-hero {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+@utility type-h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+}
+
+@utility type-h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+@utility type-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+@utility type-body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+@utility type-caption {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+@utility card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
 }

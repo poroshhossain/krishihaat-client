@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KrishiHaat Client
 
-## Getting Started
+Next.js frontend for **KrishiHaat**, a Bangladesh-focused farm-to-home harvest pre-order marketplace. This repository is separate from `krishihaat-server`; all data comes from its REST API.
 
-First, run the development server:
+- **Live site:** https://krishihaat.vercel.app
+- **Purpose:** verified grower groups publish upcoming harvest batches; buyers pre-order kilograms and pay online before the harvest is picked; admins manage crops, operator verification and analytics.
+- **AI:** *KrishiHaat Harvest Assistant* (`/ai-assistant`) — Gemini-powered, grounded in real open batches from MongoDB. Buyers describe the crop, district or quantity they need and receive recommendations linking to actual batches.
+
+### Development test accounts (seeded locally)
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `poroshdevhub@gmail.com` | `ASDasd123@` |
+| Verified operator | `operator1@krishihaat.test` | `ASDasd123@` |
+| Verified operator | `operator2@krishihaat.test` | `ASDasd123@` |
+| Buyer | `buyer1@krishihaat.test` | `ASDasd123@` |
+
+### Key features
+
+- **Public marketplace:** animated hero, 6 latest in-stock harvests, 4-step how-it-works, about page, server-side search/category/district filtering, sorting and 9-per-page pagination on `/batches` (all URL-backed), sold-out badges, batch detail with live availability progress bar and operator summary.
+- **Authentication:** Better Auth sign-up/sign-in (email + Google), 64-district dropdown, password rules, operator farm name, post-login redirect to the requested page, role-aware navbar dropdown and dashboard guards.
+- **Buyer dashboard:** aggregate stats, status-filtered orders, payment history and profile editing with immediate navbar refresh.
+- **Operator dashboard:** verification banner, add/edit/delete batches, confirmation modals, status transitions (open → dispatched → delivered, or cancel with refund pending) and per-batch buyer list with summary.
+- **Admin dashboard:** aggregation-backed analytics and revenue chart, crop CRUD, user verification, all-batch listing and transaction history with total valid revenue.
+- **Checkout & feedback:** server-priced BDT orders, Stripe Checkout with success/cancel/fail pages, Sonner toasts, loading skeletons, empty states and a farm-themed 404 page.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui (Radix UI primitives, `class-variance-authority`, `clsx`, `tailwind-merge`) · Motion (`motion`) · Better Auth (`better-auth`) · React Hook Form · Zod · Sonner · Lucide React. The admin revenue chart is a dependency-free CSS/SVG component built on brand tokens.
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable                   | Scope  | Purpose                                                |
+| -------------------------- | ------ | ------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`      | public | Express API base URL, e.g. `http://localhost:5000/api` |
+| `NEXT_PUBLIC_AUTH_URL`     | public | Express server hosting Better Auth, e.g. `http://localhost:5000` |
+| `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | public | Set `true` only when Google OAuth is configured on the server; shows the real Google button |
 
-## Learn More
+### Vercel deployment
 
-To learn more about Next.js, take a look at the following resources:
+Set these in **Vercel → Project Settings → Environment Variables** (see `.env.production.example`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_API_URL=https://<your-backend>.vercel.app/api
+NEXT_PUBLIC_AUTH_URL=https://<your-backend>.vercel.app
+NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=false
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+On the backend, set `CORS_ORIGINS` to the deployed frontend origin (e.g. `https://krishihaat.vercel.app`), `CLIENT_URL`/`FRONTEND_URL` to the same origin, and `AUTH_BASE_URL` to the deployed backend origin. `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin. If an HTTPS deployment is missing these variables, the browser shows an explicit configuration error instead of a misleading "Network error". Session cookies are sent cross-origin with `credentials: "include"`; both apps use HTTPS in production with `useSecureCookies` enabled on Better Auth.
 
-## Deploy on Vercel
+Server-only secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`, `STRIPE_*`, `GEMINI_API_KEY`) live in `krishihaat-server/.env`. The Gemini key is never sent to the browser. This app hosts no auth endpoints.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script                            | Purpose                |
+| --------------------------------- | ---------------------- |
+| `npm run dev`                     | Development server     |
+| `npm run typecheck`               | `tsc --noEmit`         |
+| `npm run lint`                    | ESLint                 |
+| `npm run format` / `format:check` | Prettier               |
+| `npm run build`                   | Production build       |
+| `npm start`                       | Serve production build |
+
+## Structure
+
+```
+src/
+  app/
+    (public)/      # marketing, crops, harvest listings
+    (auth)/        # login, register
+    dashboard/     # role-based dashboards
+    payment/       # gateway return pages
+  components/
+    ui/            # shadcn/ui primitives
+    shared/        # loading, error, empty states
+    layout/        # site and dashboard shells
+    forms/ batches/ dashboard/
+  hooks/
+  lib/             # Better Auth config, env, utilities
+  services/        # typed API client
+  types/ constants/
+```
+
+Custom route states live at `src/app/loading.tsx`, `src/app/error.tsx` and `src/app/not-found.tsx`. Sonner's `Toaster` is mounted in the root layout.
+
+## Architecture documents
+
+See `docs/FRONTEND_ARCHITECTURE.md`, `ROUTE_STRUCTURE.md`, `COMPONENT_STRUCTURE.md`, `API_INTEGRATION.md`, `UI_DESIGN_SYSTEM.md` and `FRONTEND_ROADMAP.md`.
+
+No backend code, mock data fixtures, or monorepo structure belongs in this repository.
