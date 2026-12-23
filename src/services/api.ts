@@ -1,18 +1,46 @@
-import { env } from "@/lib/env";
+import { assertConfiguredPublicUrls, env } from "@/lib/env";
 import type { ApiErrorPayload } from "@/types/api";
+
+export type ApiErrorKind =
+  | "config"
+  | "network"
+  | "auth"
+  | "validation"
+  | "rate_limit"
+  | "provider"
+  | "server"
+  | "not_found"
+  | "unknown";
 
 export class ApiRequestError extends Error {
   readonly status: number;
   readonly code: ApiErrorPayload["code"];
   readonly details?: unknown;
+  readonly kind: ApiErrorKind;
 
-  constructor(payload: ApiErrorPayload, status: number) {
+  constructor(payload: ApiErrorPayload, status: number, kind?: ApiErrorKind) {
     super(payload.message);
     this.name = "ApiRequestError";
     this.status = status;
     this.code = payload.code;
     this.details = payload.details;
+    this.kind = kind ?? classifyApiError(status, payload.code, payload.message);
   }
+}
+
+function classifyApiError(
+  status: number,
+  code: ApiErrorPayload["code"],
+  message: string,
+): ApiErrorKind {
+  if (status === 0) return /not configured/i.test(message) ? "config" : "network";
+  if (status === 401 || status === 403) return "auth";
+  if (status === 404) return "not_found";
+  if (status === 422) return "validation";
+  if (status === 429 || /rate limit|free-tier limit/i.test(message)) return "rate_limit";
+  if (code === "AI_ERROR" || code === "PAYMENT_ERROR") return "provider";
+  if (status >= 500) return "server";
+  return "unknown";
 }
 
 type QueryValue = string | number | boolean | undefined;
@@ -31,6 +59,19 @@ export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions<unknown> = {},
 ): Promise<T> {
+  try {
+    assertConfiguredPublicUrls();
+  } catch (error) {
+    throw new ApiRequestError(
+      {
+        message: error instanceof Error ? error.message : "API URL is not configured",
+        code: "INTERNAL_ERROR",
+      },
+      0,
+      "config",
+    );
+  }
+
   const url = new URL(`${baseUrl}${path.startsWith("/") ? path : `/${path}`}`);
   Object.entries(options.query ?? {}).forEach(([key, value]) => {
     if (value !== undefined) url.searchParams.set(key, String(value));
@@ -51,8 +92,12 @@ export async function apiRequest<T>(
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiRequestError(
-      { message: "Network error — please check your connection and try again", code: "INTERNAL_ERROR" },
+      {
+        message: "Cannot reach the KrishiHaat server. Check your connection and try again.",
+        code: "INTERNAL_ERROR",
+      },
       0,
+      "network",
     );
   }
 

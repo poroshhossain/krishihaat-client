@@ -22,6 +22,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { askHarvestAssistant } from "@/services/ai";
+import { ApiRequestError, type ApiErrorKind } from "@/services/api";
 import { formatBDT, formatDate } from "@/lib/format";
 import type { AssistantBatch } from "@/types/api";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,21 @@ type ChatMessage = {
   text: string;
   batches?: AssistantBatch[];
   error?: boolean;
+  errorKind?: ApiErrorKind;
+  retryPrompt?: string;
 };
+
+const RETRYABLE: ApiErrorKind[] = ["network", "provider", "rate_limit", "server"];
+
+function friendlyError(error: unknown): { text: string; kind: ApiErrorKind } {
+  if (error instanceof ApiRequestError) {
+    return { text: error.message, kind: error.kind };
+  }
+  return {
+    text: error instanceof Error ? error.message : "Something went wrong. Please try again.",
+    kind: "unknown",
+  };
+}
 
 const SUGGESTIONS = [
   "Which mangoes are available?",
@@ -84,15 +99,17 @@ export function HarvestAssistantChat() {
         },
       ]);
     } catch (error) {
-      const detail = error instanceof Error ? error.message : "Please try again shortly.";
-      toast.error(detail);
+      const { text, kind } = friendlyError(error);
+      toast.error(text);
       setMessages((current) => [
         ...current,
         {
           id: `e-${Date.now()}`,
           role: "assistant",
-          text: detail,
+          text,
           error: true,
+          errorKind: kind,
+          retryPrompt: RETRYABLE.includes(kind) ? message : undefined,
         },
       ]);
     } finally {
@@ -162,8 +179,24 @@ export function HarvestAssistantChat() {
                       : "rounded-tl-sm bg-secondary text-foreground",
                 )}
               >
-                {message.text}
+                <p>{message.text}</p>
+                {message.error && message.retryPrompt ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="mt-3"
+                    disabled={loading}
+                    onClick={() => void send(message.retryPrompt!)}
+                  >
+                    Try again
+                  </Button>
+                ) : null}
               </div>
+              {message.role === "assistant" && !message.error &&
+              message.batches && message.batches.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No matching open harvests right now.</p>
+              ) : null}
               {message.batches && message.batches.length > 0 ? (
                 <div className="space-y-2 text-left">
                   {message.batches.slice(0, 5).map((batch) => (
@@ -199,8 +232,9 @@ export function HarvestAssistantChat() {
             <button
               key={suggestion}
               type="button"
+              disabled={loading}
               onClick={() => void send(suggestion)}
-              className="rounded-full border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              className="rounded-full border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-50"
             >
               {suggestion}
             </button>
