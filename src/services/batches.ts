@@ -30,6 +30,6 @@ export function getBatchById(id: string): Promise<Batch> {
   return apiRequest<Batch>(`/batches/${encodeURIComponent(id)}`);
 }
 
-export function getActiveCrops(): Promise<Crop[]> {
-  return apiRequest<Crop[]>("/crops");
+export function getActiveCrops(params: { category?: string } = {}): Promise<Crop[]> {
+  return apiRequest<Crop[]>("/crops", { query: { category: params.category } });
 }

@@ -1,17 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { PHOTO } from "@/constants/app";
 import type { Crop } from "@/types/api";
 import { cn } from "@/lib/utils";
 
-export function CropCard({ crop, className }: { crop: Crop; className?: string }) {
+export function CropCard({
+  crop,
+  href,
+  className,
+}: {
+  crop: Crop;
+  href?: string;
+  className?: string;
+}) {
   const reduceMotion = useReducedMotion();
   const [imageFailed, setImageFailed] = useState(false);
   const imageSrc = crop.image && !imageFailed ? crop.image : PHOTO.about;
@@ -32,17 +41,41 @@ export function CropCard({ crop, className }: { crop: Crop; className?: string }
             onError={() => setImageFailed(true)}
             className="object-cover transition-transform duration-300 hover:scale-105"
           />
+          <div className="absolute left-3 top-3">
+            <Badge variant="harvest">{crop.category}</Badge>
+          </div>
         </div>
         <CardHeader className="gap-2 pb-3">
-          <Badge variant="harvest" className="w-fit">
-            {crop.category}
-          </Badge>
-          <CardTitle className="line-clamp-1">{crop.name}</CardTitle>
+          <CardTitle className="line-clamp-2">
+            {href ? (
+              <Link href={href} className="hover:text-primary">
+                {crop.name}
+              </Link>
+            ) : (
+              crop.name
+            )}
+          </CardTitle>
+          {crop.description ? (
+            <p className="line-clamp-2 text-sm text-muted-foreground">{crop.description}</p>
+          ) : null}
         </CardHeader>
-        <CardContent className="mt-auto flex items-center gap-2 pt-0 text-sm text-muted-foreground">
-          <CalendarDays className="size-4" aria-hidden="true" />
-          {crop.season ?? "Season available"}
+        <CardContent className="mt-auto pb-3">
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <CalendarDays className="size-4" aria-hidden="true" />
+            {crop.season ?? "Season available"}
+          </p>
         </CardContent>
+        {href ? (
+          <CardFooter className="border-t pt-3">
+            <Link
+              href={href}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              Browse harvests
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </CardFooter>
+        ) : null}
       </Card>
     </motion.div>
   );
