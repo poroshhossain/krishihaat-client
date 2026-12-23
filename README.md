@@ -46,7 +46,17 @@ Open `http://localhost:3000`.
 | `NEXT_PUBLIC_AUTH_URL`     | public | Express server hosting Better Auth, e.g. `http://localhost:5000` |
 | `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | public | Set `true` only when Google OAuth is configured on the server; shows the real Google button |
 
-For production, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_AUTH_URL` to the deployed Express API origin, and add the deployed frontend origin (`https://krishihaat.vercel.app`) to the server's `CORS_ORIGINS` — which also registers it as a Better Auth trusted origin.
+### Vercel deployment
+
+Set these in **Vercel → Project Settings → Environment Variables** (see `.env.production.example`):
+
+```env
+NEXT_PUBLIC_API_URL=https://<your-backend>.vercel.app/api
+NEXT_PUBLIC_AUTH_URL=https://<your-backend>.vercel.app
+NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=false
+```
+
+On the backend, set `CORS_ORIGINS` to the deployed frontend origin (e.g. `https://krishihaat.vercel.app`), `CLIENT_URL`/`FRONTEND_URL` to the same origin, and `AUTH_BASE_URL` to the deployed backend origin. `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin. If an HTTPS deployment is missing these variables, the browser shows an explicit configuration error instead of a misleading "Network error". Session cookies are sent cross-origin with `credentials: "include"`; both apps use HTTPS in production with `useSecureCookies` enabled on Better Auth.
 
 Server-only secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`, `STRIPE_*`, `GEMINI_API_KEY`) live in `krishihaat-server/.env`. The Gemini key is never sent to the browser. This app hosts no auth endpoints.
 
