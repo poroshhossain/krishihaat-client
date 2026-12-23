@@ -1,17 +1,15 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { toast } from "sonner";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import type { DashboardNavItem } from "@/components/dashboard/dashboard-sidebar";
 import { useAuthorization } from "@/hooks/use-authorization";
-import { authClient } from "@/lib/auth-client";
-import { clearBackendTokenCache } from "@/lib/auth-utils";
 import { dashboardNavItems } from "@/lib/dashboard-nav";
 import { dashboardHome, dashboardProfile } from "@/lib/navigation";
+import { signOutAndRedirect } from "@/lib/sign-out";
 import type { SafeUser } from "@/lib/session-user";
 
 function pageMeta(pathname: string): { title: string; description: string } {
@@ -47,17 +45,10 @@ export function DashboardLayoutClient({
     if (signingOut) return;
     setSigningOut(true);
     try {
-      const { error } = await authClient.signOut();
-      if (error) {
-        toast.error(error.message ?? "Could not sign out");
-        return;
-      }
-      clearBackendTokenCache();
-      toast.success("Signed out");
-      router.replace("/login");
-      router.refresh();
-    } catch {
-      toast.error("Could not sign out");
+      await signOutAndRedirect((path) => {
+        router.replace(path);
+        router.refresh();
+      });
     } finally {
       setSigningOut(false);
     }

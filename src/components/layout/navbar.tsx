@@ -4,7 +4,6 @@ import { LogIn, Menu, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { AvatarDropdown } from "@/components/shared/avatar-dropdown";
 import { Logo } from "@/components/layout/logo";
@@ -12,9 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthorization } from "@/hooks/use-authorization";
-import { authClient } from "@/lib/auth-client";
-import { clearBackendTokenCache } from "@/lib/auth-utils";
 import { dashboardHome, dashboardProfile, PUBLIC_NAV } from "@/lib/navigation";
+import { signOutAndRedirect } from "@/lib/sign-out";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string): boolean {
@@ -32,17 +30,11 @@ export function Navbar({ className }: { className?: string }) {
     if (signingOut) return;
     setSigningOut(true);
     try {
-      const { error } = await authClient.signOut();
-      if (error) {
-        toast.error(error.message ?? "Could not sign out");
-        return;
-      }
-      clearBackendTokenCache();
-      toast.success("Signed out");
-      router.replace("/login");
-      router.refresh();
-    } catch {
-      toast.error("Could not sign out");
+      const ok = await signOutAndRedirect((path) => {
+        router.replace(path);
+        router.refresh();
+      });
+      if (!ok) return;
     } finally {
       setSigningOut(false);
     }

@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
+import { authErrorMessage } from "@/lib/auth-errors";
 import { clearBackendTokenCache } from "@/lib/auth-utils";
 
 const loginSchema = z.object({
@@ -83,8 +84,8 @@ export function LoginForm({
       toast.success("Welcome back to KrishiHaat");
       router.replace(destination);
       router.refresh();
-    } catch {
-      toast.error("Could not sign in. Please try again.");
+    } catch (cause) {
+      toast.error(authErrorMessage(cause, "Could not sign in. Please try again."));
     }
   };
 

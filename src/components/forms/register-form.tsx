@@ -15,6 +15,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 import { BD_DIVISIONS } from "@/constants/districts";
 import { authClient } from "@/lib/auth-client";
+import { authErrorMessage } from "@/lib/auth-errors";
 import { clearBackendTokenCache } from "@/lib/auth-utils";
 import { cn } from "@/lib/utils";
 
@@ -118,8 +119,8 @@ export function RegisterForm() {
       );
       router.replace("/dashboard");
       router.refresh();
-    } catch {
-      toast.error("Something went wrong. Please try again.");
+    } catch (cause) {
+      toast.error(authErrorMessage(cause, "Could not create your account. Please try again."));
     }
   };
 
