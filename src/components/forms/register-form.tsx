@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Circle, ShoppingBasket, Sprout } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -70,7 +69,6 @@ const accountTypes = [
 ];
 
 export function RegisterForm() {
-  const router = useRouter();
   const reduceMotion = useReducedMotion();
   const {
     register,
@@ -117,8 +115,10 @@ export function RegisterForm() {
           ? "Your farm group is registered. An admin will verify it before you publish harvests."
           : "Welcome to KrishiHaat — your account is ready.",
       );
-      router.replace("/dashboard");
-      router.refresh();
+      // Full navigation ensures the freshly issued Better Auth cookie reaches
+      // Next.js before the dashboard's server-side guard evaluates the session.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/dashboard");
     } catch (cause) {
       toast.error(authErrorMessage(cause, "Could not create your account. Please try again."));
     }
