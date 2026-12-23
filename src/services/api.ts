@@ -93,7 +93,8 @@ export async function apiRequest<T>(
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiRequestError(
       {
-        message: "Cannot reach the KrishiHaat server. Check your connection and try again.",
+        message:
+          "Cannot reach the KrishiHaat server. Check your connection, API URL, and CORS origins, then try again.",
         code: "INTERNAL_ERROR",
       },
       0,
