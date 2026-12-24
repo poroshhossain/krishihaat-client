@@ -1,102 +1,129 @@
-# KrishiHaat Client
+# KrishiHaat Client — Production Frontend
 
-Next.js frontend for **KrishiHaat**, a Bangladesh-focused farm-to-home harvest pre-order marketplace. This repository is separate from `krishihaat-server`; all data comes from its REST API.
+> **Live site:** https://krishihaat-client-iota.vercel.app  
+> **Live backend:** https://krishihaat-server-tau.vercel.app  
+> **AI:** *KrishiHaat Harvest Assistant* (`/ai-assistant`) — Gemini-powered, grounded in real open MongoDB batches.
 
-- **Live site:** https://krishihaat.vercel.app
-- **Purpose:** verified grower groups publish upcoming harvest batches; buyers pre-order kilograms and pay online before the harvest is picked; admins manage crops, operator verification and analytics.
-- **AI:** *KrishiHaat Harvest Assistant* (`/ai-assistant`) — Gemini-powered, grounded in real open batches from MongoDB. Buyers describe the crop, district or quantity they need and receive recommendations linking to actual batches.
+Next.js 16 (App Router) frontend for **KrishiHaat**, a Bangladesh farm-to-home harvest pre-order marketplace. Verified grower groups publish upcoming harvest batches, buyers pre-order kilograms and pay in BDT via Stripe, and admins manage crops, verification and analytics. This repo is separate from `krishihaat-server`; all data comes from its REST API and Better Auth endpoints.
 
-### Development test accounts (seeded locally)
+---
+
+## 1. Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui (Radix primitives, `class-variance-authority`, `clsx`, `tailwind-merge`) · Motion (`motion`) · Better Auth (`better-auth`) · React Hook Form · Zod · Sonner · Lucide React.
+
+The admin revenue chart is a dependency-free CSS/SVG component built on brand tokens. No server secrets or Gemini keys exist in this repository.
+
+---
+
+## 2. Features
+
+- **Public marketplace:** animated hero, 6 latest in-stock harvests, 4-step how-it-works, `/crops` catalogue with URL-backed category filter, `/batches` with modern sticky filter sidebar / mobile drawer, server-side search/category/district/in-stock/sort and 9-per-page URL pagination, sold-out badges, batch detail with availability progress bar and operator summary.
+- **Authentication:** Better Auth email/password sign-up & sign-in (Google button hidden by default via `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=false`), 64-district dropdown, password rules, operator farm name, post-login redirect to requested page or role dashboard, role-aware navbar dropdown, server-side dashboard guards and unified logout.
+- **Buyer dashboard:** aggregation stats, status-filtered orders, payment history, profile edit with immediate navbar refresh.
+- **Operator dashboard:** verification banner, add/edit/delete batches with confirmation modals, status transitions (open → dispatched → delivered, or cancel → `refund_pending`), paginated "My Batches", per-batch buyer list with summary.
+- **Admin dashboard:** aggregation stats + revenue chart, crop CRUD, user role/verification management, all-batch listing, transaction history with total valid revenue.
+- **Checkout & feedback:** server-priced BDT Stripe Checkout (success/cancel/fail pages), typed API/network error classification, Sonner toasts, loading skeletons, empty states, retry buttons and a farm-themed 404 page.
+
+---
+
+## 3. Local development
+
+```bash
+npm install
+cp .env.example .env.local    # local backend URLs (see §4)
+npm run dev                   # http://localhost:3000
+```
+
+Start `krishihaat-server` on port `5000` (`npm run dev` or `npm start`) so `/api/auth/*` rewrites and REST calls can reach it. Use `http://127.0.0.1:5000` for `NEXT_PUBLIC_AUTH_URL` locally to avoid Node's IPv6 `::1` resolution on Windows.
+
+### Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint (includes Next.js rules) |
+| `npm run format` / `format:check` | Prettier |
+| `npm run build` | Production build |
+| `npm start` | Serve production build |
+| `npm run test:auth` | Auth smoke script (`scripts/test-auth.mjs`) |
+
+---
+
+## 4. Environment variables
+
+Client variables are `NEXT_PUBLIC_*` only — they are embedded in the browser bundle. Never put `BETTER_AUTH_SECRET`, `MONGO_URI`, `STRIPE_*` or `GEMINI_API_KEY` here. See `.env.example` and `.env.production.example`.
+
+| Variable | Local | Production (`krishihaat-client-iota.vercel.app`) |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:5000/api` | `https://krishihaat-server-tau.vercel.app/api` |
+| `NEXT_PUBLIC_AUTH_URL` | `http://127.0.0.1:5000` | `https://krishihaat-server-tau.vercel.app` |
+| `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | `false` | `false` (Google OAuth intentionally disabled) |
+
+`NEXT_PUBLIC_AUTH_URL` must be available at **build time** for `next.config.ts` rewrites. On HTTPS deployments missing or localhost-valued URLs, `apiRequest` throws an explicit configuration error instead of a misleading "Network error".
+
+### Local development test accounts (seed only — never use in production)
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | `poroshdevhub@gmail.com` | `ASDasd123@` |
-| Verified operator | `operator1@krishihaat.test` | `ASDasd123@` |
-| Verified operator | `operator2@krishihaat.test` | `ASDasd123@` |
+| Verified operator | `operator1@krishihaat.test`, `operator2@krishihaat.test` | `ASDasd123@` |
 | Buyer | `buyer1@krishihaat.test` | `ASDasd123@` |
 
-### Key features
+---
 
-- **Public marketplace:** animated hero, 6 latest in-stock harvests, 4-step how-it-works, about page, server-side search/category/district filtering, sorting and 9-per-page pagination on `/batches` (all URL-backed), sold-out badges, batch detail with live availability progress bar and operator summary.
-- **Authentication:** Better Auth sign-up/sign-in (email + Google), 64-district dropdown, password rules, operator farm name, post-login redirect to the requested page, role-aware navbar dropdown and dashboard guards.
-- **Buyer dashboard:** aggregate stats, status-filtered orders, payment history and profile editing with immediate navbar refresh.
-- **Operator dashboard:** verification banner, add/edit/delete batches, confirmation modals, status transitions (open → dispatched → delivered, or cancel with refund pending) and per-batch buyer list with summary.
-- **Admin dashboard:** aggregation-backed analytics and revenue chart, crop CRUD, user verification, all-batch listing and transaction history with total valid revenue.
-- **Checkout & feedback:** server-priced BDT orders, Stripe Checkout with success/cancel/fail pages, Sonner toasts, loading skeletons, empty states and a farm-themed 404 page.
+## 5. Production deployment (Vercel)
 
-## Stack
+1. Import this repository in Vercel (Next.js preset auto-detected).
+2. Set the production variables from §4 in **Vercel → Project Settings → Environment Variables** for Production (and Preview/Development as needed).
+3. On the backend project set `CORS_ORIGINS=https://krishihaat-client-iota.vercel.app`, `CLIENT_URL`/`FRONTEND_URL=https://krishihaat-client-iota.vercel.app`, `AUTH_BASE_URL=https://krishihaat-server-tau.vercel.app`, and deployed `STRIPE_SUCCESS_URL` / `STRIPE_CANCEL_URL`. `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin.
+4. Deploy. `next.config.ts` fails fast if `NEXT_PUBLIC_AUTH_URL` is missing in production.
 
-Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui (Radix UI primitives, `class-variance-authority`, `clsx`, `tailwind-merge`) · Motion (`motion`) · Better Auth (`better-auth`) · React Hook Form · Zod · Sonner · Lucide React. The admin revenue chart is a dependency-free CSS/SVG component built on brand tokens.
+### Why `/api/auth/*` is proxied (critical)
 
-## Getting started
+`vercel.app` is on the Public Suffix List, so `krishihaat-client-iota.vercel.app` and `krishihaat-server-tau.vercel.app` are **cross-site** for cookies. A `SameSite=Lax` session cookie set directly by the backend is not sent by browsers across those domains, causing a login redirect loop.
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
+`next.config.ts` rewrites `/api/auth/:path*` → `${NEXT_PUBLIC_AUTH_URL}/api/auth/:path*` and `src/lib/auth-client.ts` uses `${window.location.origin}/api/auth` in the browser. Better Auth's `Set-Cookie` (`__Secure-better-auth.session_token; HttpOnly; Secure; SameSite=Lax`) is therefore scoped to the **frontend origin** (first-party), while REST API calls still go directly to `NEXT_PUBLIC_API_URL` with `Authorization: Bearer <JWT>` and CORS credentials. `proxy.ts` recognises both `better-auth.session_token` and `__Secure-better-auth.session_token` for optimistic dashboard redirects; server-side `getServerSession()` forwards the cookie to the backend.
 
-Open `http://localhost:3000`.
+Do **not** set `AUTH_COOKIE_DOMAIN` or `crossSubDomainCookies` for unrelated `vercel.app` deployments.
 
-### Environment variables
+### Production verification checklist
 
-| Variable                   | Scope  | Purpose                                                |
-| -------------------------- | ------ | ------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`      | public | Express API base URL, e.g. `http://localhost:5000/api` |
-| `NEXT_PUBLIC_AUTH_URL`     | public | Express server hosting Better Auth, e.g. `http://localhost:5000` |
-| `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | public | Set `true` only when Google OAuth is configured on the server; shows the real Google button |
+- `GET https://krishihaat-server-tau.vercel.app/api/health` → `200`
+- DevTools → Application → Cookies on `https://krishihaat-client-iota.vercel.app`: `__Secure-better-auth.session_token` present on the frontend origin after login
+- Valid login → redirects to `/dashboard` (role-specific home); refresh keeps session; direct `/dashboard` works
+- Logout → `/login`, old cookie invalidated; login after logout works
+- Invalid credentials → error toast, no redirect
+- Unauthenticated `/dashboard` → `/login?redirect=%2Fdashboard`
+- `/ai-assistant` returns real batch recommendations with clickable `/batches/<id>` links
+- Stripe Checkout success/cancel flows return to deployed frontend URLs
 
-### Vercel deployment
+---
 
-Set these in **Vercel → Project Settings → Environment Variables** (see `.env.production.example`):
-
-```env
-NEXT_PUBLIC_API_URL=https://<your-backend>.vercel.app/api
-NEXT_PUBLIC_AUTH_URL=https://<your-backend>.vercel.app
-NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=false
-```
-
-On the backend, set `CORS_ORIGINS` to the deployed frontend origin (e.g. `https://krishihaat-client-iota.vercel.app`), `CLIENT_URL`/`FRONTEND_URL` to the same origin, and `AUTH_BASE_URL` to the deployed backend origin (`https://krishihaat-server-tau.vercel.app`). `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin.
-
-**Why `/api/auth/*` is proxied:** `vercel.app` is on the Public Suffix List, so two separate `*.vercel.app` deployments are *cross-site*. A `SameSite=Lax` session cookie set directly by the backend would not be sent by the browser on subsequent requests. `next.config.ts` rewrites `/api/auth/:path*` to `NEXT_PUBLIC_AUTH_URL/api/auth/:path*`, so Better Auth's `Set-Cookie` is scoped to the frontend origin (first-party) while REST API calls still go directly to `NEXT_PUBLIC_API_URL`. If an HTTPS deployment is missing these variables, the browser shows an explicit configuration error instead of a misleading "Network error".
-
-Server-only secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`, `STRIPE_*`, `GEMINI_API_KEY`) live in `krishihaat-server/.env`. The Gemini key is never sent to the browser. This app hosts no auth endpoints.
-
-## Scripts
-
-| Script                            | Purpose                |
-| --------------------------------- | ---------------------- |
-| `npm run dev`                     | Development server     |
-| `npm run typecheck`               | `tsc --noEmit`         |
-| `npm run lint`                    | ESLint                 |
-| `npm run format` / `format:check` | Prettier               |
-| `npm run build`                   | Production build       |
-| `npm start`                       | Serve production build |
-
-## Structure
+## 6. Project structure
 
 ```
 src/
   app/
-    (public)/      # marketing, crops, harvest listings
-    (auth)/        # login, register
-    dashboard/     # role-based dashboards
-    payment/       # gateway return pages
+    layout.tsx, globals.css, proxy.ts, loading.tsx, error.tsx, not-found.tsx
+    (public)/       # home, /crops, /batches, /batches/[id], /about, /ai-assistant
+    (login)/        # /login + layout (responsive split-screen)
+    (register)/     # /register + layout
+    payment/        # /payment/success, cancel, fail
+    dashboard/      # role-scoped layouts and pages + profile
   components/
-    ui/            # shadcn/ui primitives
-    shared/        # loading, error, empty states
-    layout/        # site and dashboard shells
-    forms/ batches/ dashboard/
-  hooks/
-  lib/             # Better Auth config, env, utilities
-  services/        # typed API client
+    ai/ batches/ dashboard/ forms/ layout/ marketing/ operator/ shared/ ui/
+  hooks/            # useAuthorization, useDashboardData
+  lib/              # env, auth-client, auth-utils, auth-errors, sign-out, server-auth, dashboard-access
+  services/         # typed API client (api.ts), ai.ts, batches.ts, dashboard.ts
   types/ constants/
 ```
 
-Custom route states live at `src/app/loading.tsx`, `src/app/error.tsx` and `src/app/not-found.tsx`. Sonner's `Toaster` is mounted in the root layout.
+Custom states live at `src/app/loading.tsx`, `src/app/error.tsx`, `src/app/not-found.tsx`; Sonner's `Toaster` is mounted in the root layout. `next.config.ts` configures image `remotePatterns` (HTTPS hosts + local backend) and the `/api/auth/*` rewrite.
 
-## Architecture documents
+## 7. Architecture documents
 
-See `docs/FRONTEND_ARCHITECTURE.md`, `ROUTE_STRUCTURE.md`, `COMPONENT_STRUCTURE.md`, `API_INTEGRATION.md`, `UI_DESIGN_SYSTEM.md` and `FRONTEND_ROADMAP.md`.
+`docs/FRONTEND_ARCHITECTURE.md` · `ROUTE_STRUCTURE.md` (historical proposal) · `COMPONENT_STRUCTURE.md` · `API_INTEGRATION.md` · `UI_DESIGN_SYSTEM.md` · `FRONTEND_ROADMAP.md`.
 
-No backend code, mock data fixtures, or monorepo structure belongs in this repository.
+No backend code, mock AI responses, or monorepo structure belongs in this repository.
