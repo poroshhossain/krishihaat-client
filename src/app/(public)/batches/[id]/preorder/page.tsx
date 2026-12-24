@@ -15,6 +15,10 @@ import { getBatchById } from "@/services/batches";
 
 export const metadata: Metadata = { title: "Pre-order harvest" };
 
+// Auth gating happens at the top of this page; there is no static shell to
+// stream before the session check completes.
+export const instant = false;
+
 export default async function PreOrderPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole(["user"]);
   const { id } = await params;
