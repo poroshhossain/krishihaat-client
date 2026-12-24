@@ -56,7 +56,9 @@ NEXT_PUBLIC_AUTH_URL=https://<your-backend>.vercel.app
 NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=false
 ```
 
-On the backend, set `CORS_ORIGINS` to the deployed frontend origin (e.g. `https://krishihaat.vercel.app`), `CLIENT_URL`/`FRONTEND_URL` to the same origin, and `AUTH_BASE_URL` to the deployed backend origin. `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin. If an HTTPS deployment is missing these variables, the browser shows an explicit configuration error instead of a misleading "Network error". Session cookies are sent cross-origin with `credentials: "include"`; both apps use HTTPS in production with `useSecureCookies` enabled on Better Auth.
+On the backend, set `CORS_ORIGINS` to the deployed frontend origin (e.g. `https://krishihaat-client-iota.vercel.app`), `CLIENT_URL`/`FRONTEND_URL` to the same origin, and `AUTH_BASE_URL` to the deployed backend origin (`https://krishihaat-server-tau.vercel.app`). `CORS_ORIGINS` also registers the frontend as a Better Auth trusted origin.
+
+**Why `/api/auth/*` is proxied:** `vercel.app` is on the Public Suffix List, so two separate `*.vercel.app` deployments are *cross-site*. A `SameSite=Lax` session cookie set directly by the backend would not be sent by the browser on subsequent requests. `next.config.ts` rewrites `/api/auth/:path*` to `NEXT_PUBLIC_AUTH_URL/api/auth/:path*`, so Better Auth's `Set-Cookie` is scoped to the frontend origin (first-party) while REST API calls still go directly to `NEXT_PUBLIC_API_URL`. If an HTTPS deployment is missing these variables, the browser shows an explicit configuration error instead of a misleading "Network error".
 
 Server-only secrets (`BETTER_AUTH_SECRET`, `MONGO_URI`, `DB_NAME`, `GOOGLE_*`, `STRIPE_*`, `GEMINI_API_KEY`) live in `krishihaat-server/.env`. The Gemini key is never sent to the browser. This app hosts no auth endpoints.
 
