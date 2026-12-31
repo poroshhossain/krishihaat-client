@@ -5,6 +5,8 @@ import { RegisterForm } from "@/components/forms/register-form";
 import { dashboardHome } from "@/lib/navigation";
 import { getServerSession } from "@/lib/server-auth";
 
+export const instant = false;
+
 export default async function RegisterPage() {
   const user = await getServerSession();
   if (user) redirect(dashboardHome(user.role));

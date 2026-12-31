@@ -84,14 +84,14 @@ Client variables are `NEXT_PUBLIC_*` only — they are embedded in the browser b
 
 `vercel.app` is on the Public Suffix List, so `krishihaat-client-iota.vercel.app` and `krishihaat-server-tau.vercel.app` are **cross-site** for cookies. A `SameSite=Lax` session cookie set directly by the backend is not sent by browsers across those domains, causing a login redirect loop.
 
-`next.config.ts` rewrites `/api/auth/:path*` → `${NEXT_PUBLIC_AUTH_URL}/api/auth/:path*` and `src/lib/auth-client.ts` uses `${window.location.origin}/api/auth` in the browser. Better Auth's `Set-Cookie` (`__Secure-better-auth.session_token; HttpOnly; Secure; SameSite=Lax`) is therefore scoped to the **frontend origin** (first-party), while REST API calls still go directly to `NEXT_PUBLIC_API_URL` with `Authorization: Bearer <JWT>` and CORS credentials. `proxy.ts` recognises both `better-auth.session_token` and `__Secure-better-auth.session_token` for optimistic dashboard redirects; server-side `getServerSession()` forwards the cookie to the backend.
+`next.config.ts` rewrites `/api/auth/:path*` → `${NEXT_PUBLIC_AUTH_URL}/api/auth/:path*` and `src/lib/auth-client.ts` uses `${window.location.origin}/api/auth` in the browser. Better Auth's `Set-Cookie` (`__Secure-krishihaat.session_token; HttpOnly; Secure; SameSite=Lax`) is therefore scoped to the **frontend origin** (first-party), while REST API calls still go directly to `NEXT_PUBLIC_API_URL` with `Authorization: Bearer <JWT>` and CORS credentials. `proxy.ts` recognises the `krishihaat.session_token` / `__Secure-krishihaat.session_token` cookies (plus legacy `better-auth.*` names) for optimistic dashboard redirects; server-side `getServerSession()` forwards the cookie to the backend.
 
 Do **not** set `AUTH_COOKIE_DOMAIN` or `crossSubDomainCookies` for unrelated `vercel.app` deployments.
 
 ### Production verification checklist
 
 - `GET https://krishihaat-server-tau.vercel.app/api/health` → `200`
-- DevTools → Application → Cookies on `https://krishihaat-client-iota.vercel.app`: `__Secure-better-auth.session_token` present on the frontend origin after login
+- DevTools → Application → Cookies on `https://krishihaat-client-iota.vercel.app`: `__Secure-krishihaat.session_token` present on the frontend origin after login
 - Valid login → redirects to `/dashboard` (role-specific home); refresh keeps session; direct `/dashboard` works
 - Logout → `/login`, old cookie invalidated; login after logout works
 - Invalid credentials → error toast, no redirect

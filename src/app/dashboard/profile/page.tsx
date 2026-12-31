@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { requireRole } from "@/lib/dashboard-access";
 
 export const metadata = { title: "My profile" };
+export const instant = false;
 
 export default async function ProfilePage() {
   await requireRole(["user", "operator", "admin"]);

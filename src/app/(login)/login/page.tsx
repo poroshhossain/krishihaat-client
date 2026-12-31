@@ -7,6 +7,9 @@ import { dashboardHome } from "@/lib/navigation";
 import { sanitizeRedirectPath } from "@/lib/redirect";
 import { getServerSession } from "@/lib/server-auth";
 
+// The redirect query determines the post-login destination at request time.
+export const instant = false;
+
 export default async function LoginPage({
   searchParams,
 }: {
