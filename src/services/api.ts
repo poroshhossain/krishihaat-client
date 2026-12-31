@@ -81,14 +81,26 @@ export async function apiRequest<T>(
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
-  let response: Response;
-  try {
-    response = await fetch(url, {
+  const doFetch = (authorization?: string) =>
+    fetch(url, {
       method: options.method ?? "GET",
-      headers,
+      headers: authorization ? { ...headers, Authorization: authorization } : headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal,
     });
+
+  let response: Response;
+  try {
+    response = await doFetch();
+    // A cached JWT can be rejected after a session rotation or expiry. Refresh
+    // once in the browser before surfacing an auth error to the user.
+    if (response.status === 401 && options.token && typeof window !== "undefined") {
+      const { getBackendToken } = await import("@/lib/auth-utils");
+      const refreshed = await getBackendToken(true);
+      if (refreshed && refreshed !== options.token) {
+        response = await doFetch(`Bearer ${refreshed}`);
+      }
+    }
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiRequestError(

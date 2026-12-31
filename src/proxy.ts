@@ -6,10 +6,11 @@ import { NextResponse, type NextRequest } from "next/server";
  * Express API verifies the Better Auth JWT and DB-backed role on every request.
  */
 const SESSION_COOKIES = [
-  "better-auth.session_token",
   "krishihaat.session_token",
-  "__Secure-better-auth.session_token",
   "__Secure-krishihaat.session_token",
+  // Legacy cookies from deployments before advanced.cookiePrefix was applied.
+  "better-auth.session_token",
+  "__Secure-better-auth.session_token",
 ];
 
 export function proxy(request: NextRequest) {
@@ -25,5 +26,10 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard", "/dashboard/:path*", "/ai-assistant"],
+  matcher: [
+    "/dashboard",
+    "/dashboard/:path*",
+    "/ai-assistant",
+    "/batches/:id/preorder",
+  ],
 };
